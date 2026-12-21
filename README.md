@@ -16,9 +16,18 @@ python3 -m venv .venv
 .venv/bin/python benchmarks/verify_results.py
 ```
 
-The version should read `1.3.0+unified.7`. Install `.[test,experiments]` to include additional research dependencies such as CasADi. See [the worked examples](examples/README.md), [paired measurements](benchmarks/unified-3.md), and [the independent Petrin adjoint](contributions/matheconlib/docs/petrin-micro/README.md). The [upstream PyBLP project](https://github.com/jeffgortmaker/pyblp) supplies the base API and sample datasets.
+The version should read `1.3.0+unified.8`. Install `.[test,experiments]` to include additional research dependencies such as CasADi. See [the worked examples](examples/README.md), [paired measurements](benchmarks/unified-3.md), and [the independent Petrin adjoint](contributions/matheconlib/docs/petrin-micro/README.md). The [upstream PyBLP project](https://github.com/jeffgortmaker/pyblp) supplies the base API and sample datasets.
 
 ## Petrin demand, supply and micro moments
+
+For the fixed Petrin tutorial on Apple Silicon, the [Broyden estimator](benchmarks/petrin-broyden.md) combines Victor Aguiar’s Rust solver with six persistent workers. A complete Python call took 1.66 seconds at the median on an M1 Pro. On that machine the numerical results matched the original MathEconLib implementation byte for byte. Broyden and SQUAREM give slightly different estimates. Use the existing SQUAREM path below to reproduce unified.7.
+
+```python
+import pyblp
+pyblp.petrin.build_broyden()  # One-time build with rustc and macOS Accelerate
+fit = pyblp.petrin.fit_broyden(workers=6)
+print(fit.final.objective, fit.final.parameters.ravel(), fit.final.se)
+```
 
 The [Rust comparison](benchmarks/petrin-rust.md) measures the full two-step Petrin tutorial fit with ten CEX ratios. For Apple Silicon macOS with LP64 OpenBLAS, build once with Rust on your PATH. Run the shared-memory variant outside `pyblp.parallel`.
 

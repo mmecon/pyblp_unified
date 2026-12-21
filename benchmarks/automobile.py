@@ -20,7 +20,7 @@ import numpy as np
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('benchmark', nargs='?', type=Path, default=Path(__file__).with_name('automobile-reference'))
-    parser.add_argument('executable', nargs='?', type=Path, default=Path(sys.prefix) / 'share/pyblp/automobile-1.3.0+unified.7/fit')
+    parser.add_argument('executable', nargs='?', type=Path, default=Path(sys.prefix) / 'share/pyblp/automobile-1.3.0+unified.8/fit')
     parser.add_argument('--previous', type=Path, default=Path(sys.prefix) / 'previous/unified.2/site-packages')
     parser.add_argument('--current', type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument('--runs', type=int, default=3)

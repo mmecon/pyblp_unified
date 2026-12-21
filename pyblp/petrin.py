@@ -229,3 +229,19 @@ def _reverse(m, P, eta, inverse, log_costs, price_terms, clipped, gd, gc, u):
     weighted = w[:, None] * V
     direct = np.einsum('jp,jp->p', m.products.X2[:, cols], score @ weighted)
     return direct + dx[0, cols] * (slope_score @ V)
+
+
+def build_broyden(directory=None):
+    """Compile the optional Apple Silicon Petrin Broyden estimator. Return its executable path."""
+    from . import petrin_native
+    return petrin_native.build(directory)
+
+
+def fit_broyden(workers=6, *, executable=None):
+    """Fit the fixed Petrin tutorial with persistent Rust workers using MathEconLib #959.
+
+    The return value has pilot, first and final stages. The solver uses inverse Broyden for
+    share inversion. Use Problem.solve with petrin_rust=True to reproduce the SQUAREM results.
+    """
+    from . import petrin_native
+    return petrin_native.fit(workers, executable=executable)

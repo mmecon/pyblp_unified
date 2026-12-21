@@ -1,0 +1,11 @@
+Petrin demand, pricing and inference
+
+Based on Victor H. Aguiar's MathEconLib contribution, docs/petrin/src,
+revision 3debf748983c124ca3d96f4dc796520d3fe2db9c.
+https://github.com/matheconlib/matheconlib/pull/959
+https://github.com/matheconlib/matheconlib/tree/3debf748983c124ca3d96f4dc796520d3fe2db9c/docs/petrin
+The included Apache License 2.0 applies to the upstream Rust files.
+
+This distribution adapts the estimator and seven-point diagnostic for
+persistent workers, deterministic market-order reductions, and a Python
+interface. Modified source files are identified in their headers.
