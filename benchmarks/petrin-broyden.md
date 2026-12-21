@@ -1,5 +1,7 @@
 # Full two-step Petrin estimation with persistent Rust workers
 
+See also the [two seven-pair series against MathEconLib’s newer persistent workers](petrin-workers.md), including the component timings at all seven common points.
+
 On an Apple M1 Pro, five fresh fits took **1.626 seconds** at the median inside the estimator and **1.657 seconds** through Python. The persistent version finished first in all five pairs against [Victor H. Aguiar’s MathEconLib implementation](https://github.com/matheconlib/matheconlib/tree/3debf748983c124ca3d96f4dc796520d3fe2db9c/docs/petrin). The native median fell by 0.179 seconds (9.9%, or 1.11×). These numbers describe the fixed Petrin tutorial.
 
 | Six workers | Pair 1 | Pair 2 | Pair 3 | Pair 4 | Pair 5 | Median seconds |
