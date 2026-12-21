@@ -46,6 +46,19 @@ from ..utilities.basics import (
 from ..utilities.statistics import IV, compute_gmm_moments_mean, compute_gmm_moments_jacobian_mean
 
 
+def _limit_petrin_threads(method):
+    """Use one BLAS thread for the entire Rust fit, including the initial weighting update."""
+    @functools.wraps(method)
+    def wrapped(*args, **kwargs):
+        rust = kwargs.get('petrin_rust', False)
+        if isinstance(rust, (bool, np.bool_)) and rust:
+            from threadpoolctl import threadpool_limits
+            with threadpool_limits(limits=1):
+                return method(*args, **kwargs)
+        return method(*args, **kwargs)
+    return wrapped
+
+
 class ProblemEconomy(Economy):
     """An abstract BLP problem."""
 
@@ -67,6 +80,7 @@ class ProblemEconomy(Economy):
 
     _raise_on_underidentification = False
 
+    @_limit_petrin_threads
     def solve(
         self,
         sigma: Optional[Any] = None,
@@ -107,6 +121,9 @@ class ProblemEconomy(Economy):
         resample_agent_data: Optional[Callable[[int], Optional[Mapping]]] = None,
         petrin_adjoint: bool = False,
         petrin_parallel: bool = False,
+        *,
+        petrin_rust: bool = False,
+        petrin_threads: int = 1,
     ) -> ProblemResults:
         r"""Solve the problem.
 
@@ -560,6 +577,14 @@ class ProblemEconomy(Economy):
             the static Petrin tutorial with :func:`pyblp.petrin.micro_moments`. Inside :func:`pyblp.parallel`,
             the same processes perform both passes. The GMM step results, weighting updates and inference retain
             the full forward Jacobian. Individual Jacobians in a scalar optimizer callback are unavailable (NaN).
+        petrin_rust : `bool, optional`
+            Enable the optional Rust market kernels and the combined Petrin adjoint. Build once with
+            ``pyblp.petrin.build_rust()`` on Apple Silicon with LP64 OpenBLAS. Use safe linear
+            SQUAREM. Clipped shares trigger the ordinary solver. Reporting retains full forward Jacobians.
+            The fit temporarily limits BLAS and OpenMP to one thread per worker for reproducible reductions.
+        petrin_threads : `int, optional`
+            Number of shared-memory workers for ``petrin_rust=True``. Use this outside ``pyblp.parallel``.
+            The default of one also permits using the existing process pool instead.
         petrin_parallel : `bool, optional`
             Keep Petrin markets on the same workers throughout each optimization under :func:`pyblp.parallel`.
             Set this alone for the original forward derivative with persistent markets. The combined adjoint
@@ -745,10 +770,20 @@ class ProblemEconomy(Economy):
             raise TypeError("petrin_adjoint must be a bool.")
         if not isinstance(petrin_parallel, (bool, np.bool_)):
             raise TypeError("petrin_parallel must be a bool.")
+        if not isinstance(petrin_rust, (bool, np.bool_)):
+            raise TypeError("petrin_rust must be a bool.")
+        if isinstance(petrin_threads, bool) or not isinstance(petrin_threads, int) or petrin_threads < 1:
+            raise ValueError("petrin_threads must be a positive integer.")
+        if petrin_threads > 1 and (not petrin_rust or basics.pool is not None):
+            raise ValueError("Use petrin_threads > 1 with petrin_rust=True outside pyblp.parallel.")
+        petrin_adjoint = petrin_adjoint or petrin_rust
         if petrin_adjoint or petrin_parallel:
             from .. import petrin
             petrin.validate(self, parameters, moments, demand_moment_types, supply_moment_types,
                             finite_differences, resample_agent_data)
+        if petrin_rust:
+            from .. import _petrin_rust
+            _petrin_rust.validate(self, iteration, fp_type)
         theta = parameters.compress()
         theta_bounds = parameters.compress_bounds()
         if parameters.fixed or parameters.unfixed:
@@ -884,6 +919,7 @@ class ProblemEconomy(Economy):
                 resample_agent_data,
                 market_cache={} if cache_markets else None,
                 petrin_adjoint=petrin_adjoint,
+                petrin_rust=petrin_rust,
             )
 
             # initialize optimization progress
@@ -956,6 +992,8 @@ class ProblemEconomy(Economy):
             if (petrin_adjoint or petrin_parallel) and basics.pool is not None and step > 0:
                 from .._petrin_parallel import worker_scope
                 scope = worker_scope(self, parameters, moments, iteration, theta)
+            elif petrin_rust and step > 0:
+                scope = _petrin_rust.worker_scope(self, parameters, moments, iteration, theta, petrin_threads)
             with scope as workers:
                 # optimize theta if there are parameters to optimize and this isn't the initial update step
                 optimization_stats = SolverStats()
@@ -1069,6 +1107,7 @@ class ProblemEconomy(Economy):
         agents_override: Optional[RecArray] = None,
         market_cache: Optional[Dict[Hashable, ProblemMarket]] = None,
         petrin_adjoint: bool = False,
+        petrin_rust: bool = False,
         scalar_only: bool = False,
         petrin_workers: Any = None,
     ) -> 'Progress':
@@ -1106,7 +1145,7 @@ class ProblemEconomy(Economy):
         adjoint = None
         if petrin_adjoint and scalar_only and compute_gradient and not detect_micro_collinearity:
             from ..petrin import Adjoint
-            adjoint = Adjoint(moments, petrin_workers)
+            adjoint = Adjoint(moments, petrin_workers, rust=petrin_rust)
         compute_jacobians = compute_gradient and not finite_differences and adjoint is None
         dynamic_jacobian = dynamic_omega_jacobian = None
         dynamic_failures: List[Error] = []
@@ -1805,6 +1844,7 @@ class ProblemEconomy(Economy):
                     detect_micro_collinearity=False,
                     compute_simulation_covariances=False,
                     petrin_adjoint=petrin_adjoint,
+                    petrin_rust=petrin_rust,
                     scalar_only=True,
                     petrin_workers=petrin_workers,
                 )
@@ -1901,6 +1941,7 @@ class ProblemEconomy(Economy):
             errors,
         )
         result.used_petrin_adjoint = adjoint is not None
+        result.petrin_rust_markets = adjoint.native_markets if adjoint is not None else 0
         return result
 
 

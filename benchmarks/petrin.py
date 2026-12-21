@@ -120,9 +120,12 @@ def build(problem_class=pyblp.Problem):
     return problem, micro_moments, sigma, pi
 
 
-def solve(problem, micro_moments, sigma, pi, mode, *, adjoint=False, persistent=False):
+def solve(problem, micro_moments, sigma, pi, mode, *, adjoint=False, persistent=False, rust=False, threads=1):
     """Evaluate the objective at the starting values or estimate the model."""
     extra = {'petrin_adjoint': True} if adjoint else {}
+    if rust:
+        extra['petrin_rust'] = True
+        extra['petrin_threads'] = threads
     if persistent:
         extra['petrin_parallel'] = True
     if mode == 'estimate':

@@ -16,20 +16,28 @@ python3 -m venv .venv
 .venv/bin/python benchmarks/verify_results.py
 ```
 
-The version should read `1.3.0+unified.6`. Install `.[test,experiments]` to include additional research dependencies such as CasADi. See [the worked examples](examples/README.md), [paired measurements](benchmarks/unified-3.md), and [the independent Petrin adjoint](contributions/matheconlib/docs/petrin-micro/README.md). The [upstream PyBLP project](https://github.com/jeffgortmaker/pyblp) supplies the base API and sample datasets.
+The version should read `1.3.0+unified.7`. Install `.[test,experiments]` to include additional research dependencies such as CasADi. See [the worked examples](examples/README.md), [paired measurements](benchmarks/unified-3.md), and [the independent Petrin adjoint](contributions/matheconlib/docs/petrin-micro/README.md). The [upstream PyBLP project](https://github.com/jeffgortmaker/pyblp) supplies the base API and sample datasets.
 
 ## Petrin demand, supply and micro moments
 
-The [six-process benchmark and exact comparisons](benchmarks/petrin-parallel.md) cover the complete two-step estimation. With the tutorial data and a new filename for each fit, run
+The [Rust comparison](benchmarks/petrin-rust.md) measures the full two-step Petrin tutorial fit with ten CEX ratios. For Apple Silicon macOS with LP64 OpenBLAS, build once with Rust on your PATH. Run the shared-memory variant outside `pyblp.parallel`.
+
+```sh
+.venv/bin/python -c 'import pyblp; print(pyblp.petrin.build_rust())'
+.venv/bin/python benchmarks/petrin_fit.py rust-six-processes.npz --rust --processes 6
+.venv/bin/python benchmarks/petrin_fit.py rust-six-threads.npz --rust --threads 6
+```
+
+For your own tutorial script, use the ratios from `pyblp.petrin.micro_moments(targets)` and pass `petrin_rust=True, petrin_threads=6` to `problem.solve`. With an existing `pyblp.parallel(6)` process pool, use `petrin_rust=True` alone. These settings accelerate [Victor Aguiar’s combined adjoint](https://github.com/matheconlib/matheconlib/pull/959). Weighting updates and inference retain the full forward Jacobians. The optional kernels require the static tutorial specification and safe linear SQUAREM. The default solver is unchanged.
+
+The [six-process benchmark](benchmarks/petrin-parallel.md) covers the original Python implementations. Run each fit with a new filename.
 
 ```sh
 .venv/bin/python benchmarks/petrin_fit.py adjoint-six.npz --processes 6 --adjoint
 .venv/bin/python benchmarks/petrin_fit.py forward-six.npz --processes 6 --persistent
 ```
 
-With the ratios from `pyblp.petrin.micro_moments(targets)`, run `problem.solve(..., petrin_adjoint=True)` inside `with pyblp.parallel(6):` to parallelize [Victor Aguiar’s combined adjoint](https://github.com/matheconlib/matheconlib/pull/959). For the original forward derivative, pass `petrin_parallel=True` alone. Each process keeps its markets during optimization. Weighting updates and inference use full forward Jacobians in both modes. The default solver is unchanged.
-
-Each mode reproduces its own reference in the Mac benchmark. Independent forward and adjoint fits still differ slightly in floating-point arithmetic. The [original serial comparison](benchmarks/petrin-959.md) covers stock PyBLP, unified.4 and the first serial adjoint.
+Use `petrin_adjoint=True` for the Python adjoint or `petrin_parallel=True` for the forward derivative with persistent processes. Rust matches the adjoint reference on the benchmark Mac. Independent forward and adjoint fits still differ slightly in floating-point arithmetic. The [serial comparison](benchmarks/petrin-959.md) covers stock PyBLP, unified.4 and the first serial adjoint.
 
 ## Dynamic demand with Bayesian consumer beliefs
 

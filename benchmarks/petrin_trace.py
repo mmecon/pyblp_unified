@@ -17,6 +17,8 @@ class TracedProblem(petrin.pyblp.Problem):
         scalar = kwargs.get('scalar_only', False)
         if progress.errors or progress.used_petrin_adjoint != (scalar and self.expect_adjoint):
             raise RuntimeError('Unexpected fallback, derivative mode or numerical error.')
+        if self.expect_rust and progress.petrin_rust_markets != (self.T if scalar else 0):
+            raise RuntimeError('Unexpected Rust market count or numerical fallback.')
         digest = sha256()
         for key in ('theta', 'W', 'objective', 'gradient', 'hessian', 'delta', 'tilde_costs', 'xi', 'omega',
                     'micro', 'micro_values', 'mean_g', 'beta', 'gamma', 'clipped_shares', 'clipped_costs',
@@ -41,14 +43,21 @@ def main():
     parser.add_argument('--adjoint', action='store_true')
     parser.add_argument('--persistent', action='store_true')
     parser.add_argument('--compare', type=Path)
+    parser.add_argument('--rust', action='store_true', help='Use the native Petrin adjoint.')
+    parser.add_argument('--threads', type=int, default=1, help='Shared-memory workers for --rust.')
     args = parser.parse_args()
+    if args.threads < 1 or args.processes < 1 or (args.threads > 1 and (not args.rust or args.processes > 1)):
+        parser.error('Choose positive worker counts and use --threads only with --rust in one process.')
+    args.adjoint = args.adjoint or args.rust
     pyblp = petrin.pyblp
     pyblp.options.verbose = False
     inputs = petrin.build(TracedProblem)
     inputs[0].rows = []
     inputs[0].expect_adjoint = args.adjoint
+    inputs[0].expect_rust = args.rust
     with pyblp.parallel(args.processes) if args.processes > 1 else contextlib.nullcontext():
-        fit = petrin.solve(*inputs, 'estimate', adjoint=args.adjoint, persistent=args.persistent)
+        fit = petrin.solve(*inputs, 'estimate', adjoint=args.adjoint,
+                           persistent=args.persistent, rust=args.rust, threads=args.threads)
     if not fit.cumulative_converged:
         raise RuntimeError('Failed optimization.')
     rows = inputs[0].rows

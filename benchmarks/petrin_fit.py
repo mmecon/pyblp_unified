@@ -14,9 +14,12 @@ def main():
     parser.add_argument('--adjoint', action='store_true')
     parser.add_argument('--persistent', action='store_true', help='Keep forward markets on their workers.')
     parser.add_argument('--processes', type=int, default=1)
+    parser.add_argument('--rust', action='store_true', help='Use the native Petrin adjoint.')
+    parser.add_argument('--threads', type=int, default=1, help='Shared-memory workers for --rust.')
     args = parser.parse_args()
-    if args.processes < 1:
-        parser.error('Use a positive process count.')
+    if args.threads < 1 or args.processes < 1 or (args.threads > 1 and (not args.rust or args.processes > 1)):
+        parser.error('Choose positive worker counts and use --threads only with --rust in one process.')
+    args.adjoint = args.adjoint or args.rust
     if args.output.exists():
         parser.error('Choose a new output file.')
     pyblp = petrin.pyblp
@@ -25,9 +28,11 @@ def main():
     inputs = petrin.build()
     start = time.perf_counter()
     with pyblp.parallel(args.processes) if args.processes > 1 else contextlib.nullcontext():
-        fit = petrin.solve(*inputs, 'estimate', adjoint=args.adjoint, persistent=args.persistent)
+        fit = petrin.solve(*inputs, 'estimate', adjoint=args.adjoint,
+                           persistent=args.persistent, rust=args.rust, threads=args.threads)
     elapsed = time.perf_counter() - start
-    data = dict(elapsed=elapsed, version=pyblp.__version__, workers=args.processes, adjoint=args.adjoint,
+    data = dict(elapsed=elapsed, version=pyblp.__version__, workers=max(args.processes, args.threads),
+                processes=args.processes, threads=args.threads, adjoint=args.adjoint, rust=args.rust,
                 persistent=args.processes > 1 and (args.persistent or args.adjoint))
     print(f'{elapsed:.4f}s', flush=True)
     for result in (fit.last_results, fit):

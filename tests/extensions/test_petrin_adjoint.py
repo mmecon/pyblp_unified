@@ -154,3 +154,125 @@ def test_persistent_markets(model, monkeypatch):
         assert evaluate(True) == forward
         assert pool.apply(abs, (-2,)) == 2
     assert basics.pool is None
+
+
+def test_petrin_rust_guards(model, monkeypatch, tmp_path):
+    """Invalid options fail before native code or an optimization is started."""
+    from pyblp import _petrin_rust as rust
+    problem, moments, sigma, pi = model
+    settings = dict(sigma=sigma, pi=pi, micro_moments=moments)
+    with pytest.raises(TypeError, match='petrin_rust'):
+        problem.solve(**settings, petrin_rust=1)
+    for count in (0, -1, True, 1.5):
+        with pytest.raises(ValueError, match='petrin_threads'):
+            problem.solve(**settings, petrin_rust=True, petrin_threads=count)
+    with pytest.raises(ValueError, match='petrin_threads'):
+        problem.solve(**settings, petrin_threads=2)
+    with pytest.raises(ValueError, match='SQUAREM'):
+        problem.solve(**settings, petrin_rust=True, iteration=pyblp.Iteration('simple'))
+    with pytest.raises(ValueError, match='ten ratios'):
+        problem.solve(sigma=sigma, pi=pi, micro_moments=moments[:-1], petrin_rust=True)
+    for array in (np.ones(5), np.ones(6, np.float32), np.zeros(12)[::2]):
+        with pytest.raises(ValueError, match='Invalid Petrin'):
+            rust._ptr(array, (6,))
+    monkeypatch.setenv('PYBLP_PETRIN_LIBRARY', str(tmp_path / 'missing.dylib'))
+    monkeypatch.setattr(rust, '_check_system', lambda: None)
+    rust.backend.cache_clear()
+    with pytest.raises(RuntimeError, match='build_rust'):
+        problem.solve(**settings, petrin_rust=True)
+
+
+@pytest.fixture
+def native_backend():
+    from pyblp import _petrin_rust as rust
+    if not rust.library_path().is_file():
+        pytest.skip('Build the optional Petrin Rust library to run native parity tests.')
+    rust.backend()
+    return rust
+
+
+def test_native_petrin_parity(model, native_backend, monkeypatch):
+    """Check perturbed trials, reuse, price clipping and off-diagonal weights for all worker modes."""
+    from threadpoolctl import threadpool_limits, threadpool_info
+
+    problem, moments, sigma, pi = model
+    W = np.eye(problem.MD + problem.MS + 10)
+    r = np.linspace(-.08, .08, len(W))
+    W += np.outer(r, r)
+    calls = []
+    original = petrin.Adjoint.gradient
+
+    def counted(self, *args):
+        calls.append(self.native_markets)
+        return original(self, *args)
+
+    monkeypatch.setattr(petrin.Adjoint, 'gradient', counted)
+
+    def evaluate(rust, threads=1):
+        values = []
+        calls.clear()
+
+        def probe(initial, bounds, objective, callback):
+            for point in (initial, initial * 1.01, initial):
+                q, g, info = objective(point)
+                values.extend((q, g, info.micro, info.delta, info.tilde_costs))
+            return initial, True
+
+        result = problem.solve(
+            sigma=sigma, pi=pi, micro_moments=moments, method='1s', initial_update=False, W=W,
+            iteration=pyblp.Iteration('squarem', {'atol': 1e-13}), optimization=pyblp.Optimization(probe),
+            check_optimality='gradient', error_behavior='raise', costs_bounds=(5., None),
+            W_type='clustered', se_type='clustered', petrin_adjoint=not rust,
+            petrin_rust=rust, petrin_threads=threads,
+        )
+        assert calls == ([problem.T] if rust else [0]) * 3
+        assert result.clipped_costs.any()
+        values.extend((result.parameters, result.parameter_covariances, result.updated_W, result.moments_jacobian))
+        return [(x.dtype, x.shape, x.tobytes()) for x in map(np.asarray, values)]
+
+    with threadpool_limits(limits=1, user_api='blas'):
+        ref = evaluate(False)
+        assert evaluate(True) == ref
+        with threadpool_limits(limits=2):
+            def counts():
+                return [(p['filepath'], p['num_threads']) for p in threadpool_info()]
+            before = counts()
+            assert evaluate(True, 3) == ref
+            assert counts() == before
+            with pytest.raises(ValueError, match='SQUAREM'):
+                problem.solve(sigma=sigma, pi=pi, micro_moments=moments, petrin_rust=True,
+                              iteration=pyblp.Iteration('simple'))
+            assert counts() == before
+        with pyblp.parallel(2):
+            assert evaluate(True) == ref
+            with pytest.raises(ValueError, match='outside pyblp.parallel'):
+                evaluate(True, 2)
+
+
+def test_native_market_replay(model, native_backend, monkeypatch):
+    """A rejected Rust trial must never supply a stale gradient or leave threads active."""
+    problem, moments, sigma, pi = model
+    W = np.eye(problem.MD + problem.MS + 10)
+    original = native_backend.NativeMarket.forward
+    count = []
+
+    def reject_one(self, *args):
+        record = original(self, *args)
+        if self.j == problem._product_market_indices[problem.unique_market_ids[0]].size:
+            count.append(self.j)
+            return None
+        return record
+
+    monkeypatch.setattr(native_backend.NativeMarket, 'forward', reject_one)
+    results = []
+
+    def probe(initial, bounds, objective, callback):
+        q, g, info = objective(initial)
+        results.append((q, g.tobytes(), info.delta.tobytes(), info.tilde_costs.tobytes()))
+        return initial, True
+
+    for rust in (False, True):
+        problem.solve(sigma=sigma, pi=pi, method='1s', initial_update=False, W=W, micro_moments=moments,
+                      optimization=pyblp.Optimization(probe), iteration=pyblp.Iteration('squarem', {'atol': 1e-13}),
+                      check_optimality='gradient', petrin_adjoint=True, petrin_rust=rust, petrin_threads=2 if rust else 1)
+    assert count and len(results) == 2 and results[0] == results[1]

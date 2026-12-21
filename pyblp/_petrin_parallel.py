@@ -41,6 +41,7 @@ def _partition(problem, count):
 def _serve(connection, templates, moments, iteration):
     """Own both passes of each market. The large probability and markup matrices stay here."""
     states = {}
+    native = {}
     with connection:
         connection.send(None)
         while True:
@@ -52,17 +53,26 @@ def _serve(connection, templates, moments, iteration):
                 return
             op, data = request
             if op == 'solve':
-                sigma, pi, rho, beta, inputs, settings, use_adjoint = data
+                sigma, pi, rho, beta, inputs, settings, use_adjoint, rust = data
                 states.clear()
                 records = []
                 for t, template in templates.items():
+                    if rust:
+                        if t not in native:
+                            from ._petrin_rust import NativeMarket
+                            native[t] = NativeMarket(template, moments, iteration)
+                        result = native[t].forward(sigma, pi, inputs[t][0], *settings[1:3])
+                        if result is not None:
+                            states[t] = native[t]
+                            records.append((t, (result, (True, native[t].denominator, True))))
+                            continue
                     market = template.reparameterize(template.parameters, sigma, pi, rho, beta)
                     local = Adjoint(moments) if use_adjoint else None
                     result = market.solve(*inputs[t], moments, iteration, *settings, local)
                     detail = None
                     if local is not None:
                         states[t], = local.states
-                        detail = (local.matched, local.denominators)
+                        detail = (local.matched, local.denominators, False)
                         # Keep the scalar placeholder for xi. No need to ship the empty
                         # Jacobian and covariance arrays allocated by ProblemMarket.solve.
                         result = (result[0], np.nan, *result[2:4], None, None, None,
@@ -74,7 +84,13 @@ def _serve(connection, templates, moments, iteration):
                 with np.errstate(all='ignore'), warnings.catch_warnings():
                     warnings.filterwarnings('error', category=LinAlgWarning)
                     try:
-                        scores = [(t, _reverse(*state, *directions[t], u)) for t, state in states.items()]
+                        scores = []
+                        for t, state in states.items():
+                            if state is native.get(t):
+                                value = state.reverse(*directions[t], u)
+                            else:
+                                value = _reverse(*state, *directions[t], u)
+                            scores.append((t, value))
                     except (np.linalg.LinAlgError, LinAlgWarning, FloatingPointError):
                         scores = None
                 states.clear()
@@ -155,12 +171,14 @@ class Workers:
         for group, parent, _, _ in self.channels:
             inputs = {t: (next_delta[indices[t]], progress.delta[indices[t]], progress.tilde_costs[indices[t]])
                       for t in group}
-            parent.send(('solve', (sigma, pi, rho, beta, inputs, settings, adjoint is not None)))
+            rust = adjoint is not None and adjoint.rust
+            parent.send(('solve', (sigma, pi, rho, beta, inputs, settings, adjoint is not None, rust)))
         records = self.collect()
         for t in self.problem.unique_market_ids:
             result, detail = records[t]
             if adjoint is not None:
-                matched, denominator = detail
+                matched, denominator, used_native = detail
+                adjoint.native_markets += used_native
                 adjoint.matched &= matched
                 adjoint.denominators += denominator
             yield t, result

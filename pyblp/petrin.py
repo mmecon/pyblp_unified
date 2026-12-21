@@ -2,7 +2,7 @@
 
 The fixed-denominator reduction follows Victor H. Aguiar, MathEconLib #959
 (https://github.com/matheconlib/matheconlib/pull/959), extending #916 and #956.
-This is an independent NumPy implementation for the PyBLP tutorial specification.
+This is an independent implementation for the PyBLP tutorial specification.
 """
 from collections import defaultdict
 from functools import partial
@@ -20,6 +20,12 @@ from .micro import MicroDataset, MicroMoment, MicroPart
 
 D_INDEX = {'1': 0, 'age': 5, 'fs': 6, 'mid': 7, 'high': 8}
 X2_INDEX = {'1': 0, 'mi': 7, 'sw': 8, 'su': 9, 'pv': 10}
+
+
+def build_rust():
+    """Build the optional Petrin Rust library for this Python environment and return its path."""
+    from . import _petrin_rust
+    return _petrin_rust.build()
 
 
 class Weights:
@@ -134,7 +140,9 @@ def validate(problem, parameters, moments, demand, supply, finite_differences, r
 class Adjoint:
     """One evaluation. Save the probability and markup state until all moment weights are known."""
 
-    def __init__(self, moments, workers=None):
+    def __init__(self, moments, workers=None, *, rust=False):
+        self.rust = rust
+        self.native_markets = 0
         self.workers = workers
         self.states = []
         self.matched = True
