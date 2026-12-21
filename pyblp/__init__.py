@@ -26,7 +26,7 @@ from .results.optimal_instrument_results import OptimalInstrumentResults
 from .results.problem_results import ProblemResults
 from .results.simulation_results import SimulationResults
 from .utilities.basics import parallel
-from . import bayes
+from . import bayes, petrin
 from .bayes import QuasiBayes, QuasiBayesResults
 from . import bayes_blp
 from .bayes_blp import BayesianBLP, BayesianBLPResults
@@ -35,7 +35,7 @@ from .version import __version__
 
 __all__ = [
     'data',
-    'automobile',
+    'automobile', 'petrin',
     'exceptions',
     'options',
     'BayesianBeliefs',

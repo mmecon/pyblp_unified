@@ -41,6 +41,7 @@ class ProblemMarket(Market):
         compute_micro_covariances: bool,
         keep_micro_mappings: bool,
         pricing_group_mode: bool = False,
+        adjoint=None,
     ) -> Tuple[
         Array,
         Array,
@@ -130,7 +131,7 @@ class ProblemMarket(Market):
                 )
 
         # compute contributions to micro moment parts, their Jacobian, and their covariances
-        if moments.PM == 0:
+        if moments.PM == 0 or adjoint is not None:
             parts_numerator = np.zeros((moments.PM, 0), options.dtype)
             parts_denominator = np.zeros((moments.PM, 0), options.dtype)
             parts_numerator_jacobian = np.full((moments.PM, self.parameters.P), np.nan, options.dtype)
@@ -138,6 +139,8 @@ class ProblemMarket(Market):
             parts_covariances_numerator = np.full((moments.PM, moments.PM), np.nan, options.dtype)
             weights_mapping = {}
             values_mapping = {}
+            if adjoint is not None:
+                parts_numerator, parts_denominator = adjoint.parts(self, probabilities, moments)
         else:
             assert probabilities is not None
             (
@@ -188,7 +191,8 @@ class ProblemMarket(Market):
             # The markup and its derivative use the same price slopes at this trial.
             # Do not keep coefficient-dependent data on a reusable market template.
             self._share_price_terms = bool(
-                compute_jacobians and self.K2 and options.unified_fast_paths and options.static_solver_fast_paths
+                adjoint is not None or
+                (compute_jacobians and self.K2 and options.unified_fast_paths and options.static_solver_fast_paths)
             )
             self._price_terms = None
 
@@ -203,9 +207,11 @@ class ProblemMarket(Market):
                 probabilities,
                 conditionals,
                 costs_bounds,
-                keep_jacobian_contributions=compute_jacobians,
+                keep_jacobian_contributions=compute_jacobians or adjoint is not None,
             )
             errors.extend(tilde_costs_errors)
+            if adjoint is not None:
+                adjoint.save(self, probabilities, eta, capital_delta_inverse, tilde_costs, self._price_terms, clipped_costs)
 
             # replace invalid transformed marginal costs with their last computed values
             valid_tilde_costs = tilde_costs.copy()

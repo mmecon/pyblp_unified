@@ -1,0 +1,11 @@
+1.3.0 adjoint False reference minimum eigenvalue -0.24873202739564104
+h=0.001 curvature from gradient 0.703012770506 and objective 0.703000694102
+h=0.0001 curvature from gradient 0.702994763439 and objective 0.702488023308
+1.3.0+unified.4 adjoint False reference minimum eigenvalue -0.24873202739564104
+h=0.001 curvature from gradient 0.703018678661 and objective 0.703011210135
+h=0.0001 curvature from gradient 0.703012129814 and objective 0.700288182998
+h=0.0001 minimum eigenvalue 0.39387911427662925 projected curvature 0.7030274443034993
+1.3.0+unified.5 adjoint True reference minimum eigenvalue -0.24873202739564104
+h=0.001 curvature from gradient 0.703018878408 and objective 0.703010755387
+h=0.0001 curvature from gradient 0.703015676814 and objective 0.70026544563
+h=0.0001 minimum eigenvalue 0.3938796583773126 projected curvature 0.7030294276599534

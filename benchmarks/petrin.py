@@ -65,7 +65,7 @@ class RatioGradient:
         return [1 / v[1], -v[0] / v[1] ** 2]
 
 
-def build():
+def build(problem_class=pyblp.Problem):
     """Build the problem, micro moments, and starting values of the notebook."""
     product_data = pd.read_csv(pyblp.data.PETRIN_PRODUCTS_LOCATION)
     agent_data = pd.read_csv(pyblp.data.PETRIN_AGENTS_LOCATION)
@@ -77,7 +77,7 @@ def build():
     agent_formulation = pyblp.Formulation(
         '1 + I(low / income) + I(mid / income) + I(high / income) + I(log(fs) * fv) + age + fs + mid + high'
     )
-    problem = pyblp.Problem(product_formulations, product_data, agent_formulation, agent_data, costs_type='log')
+    problem = problem_class(product_formulations, product_data, agent_formulation, agent_data, costs_type='log')
 
     micro_values = pd.read_csv(pyblp.data.PETRIN_VALUES_LOCATION, index_col=0)['value']
     dataset = pyblp.MicroDataset(name='CEX', observations=29125, compute_weights=Weights())
@@ -115,21 +115,26 @@ def build():
     pi = np.zeros((11, 9))
     pi[1, 1:4] = [7.52, 31.13, 34.49]
     pi[7:11, 4] = [0.57, 0.28, 0.31, 0.42]
+    if hasattr(pyblp, 'petrin'):
+        micro_moments = pyblp.petrin.micro_moments(micro_values)
     return problem, micro_moments, sigma, pi
 
 
-def solve(problem, micro_moments, sigma, pi, mode):
+def solve(problem, micro_moments, sigma, pi, mode, *, adjoint=False, persistent=False):
     """Evaluate the objective at the starting values or estimate the model."""
+    extra = {'petrin_adjoint': True} if adjoint else {}
+    if persistent:
+        extra['petrin_parallel'] = True
     if mode == 'estimate':
         return problem.solve(
             sigma=sigma, pi=pi, optimization=pyblp.Optimization('bfgs', {'gtol': 1e-4}),
             iteration=pyblp.Iteration('squarem', {'atol': 1e-13}), se_type='clustered', W_type='clustered',
-            micro_moments=micro_moments,
+            micro_moments=micro_moments, **extra,
         )
     return problem.solve(
         sigma=sigma, pi=pi, optimization=pyblp.Optimization('return'),
         iteration=pyblp.Iteration('squarem', {'atol': 1e-13}), se_type='clustered', W_type='clustered',
-        micro_moments=micro_moments, method='1s', check_optimality='gradient' if mode == 'grad' else 'both',
+        micro_moments=micro_moments, method='1s', check_optimality='gradient' if mode == 'grad' else 'both', **extra,
     )
 
 

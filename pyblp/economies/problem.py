@@ -2,6 +2,7 @@
 
 import abc
 import collections.abc
+import contextlib
 import copy
 import functools
 import time
@@ -24,6 +25,7 @@ from ..micro import MicroDataset, MicroMoment, Moments
 from ..parameters import GammaParameter, Parameters, PhiParameter
 from ..primitives import Agents, Products
 from ..results.problem_results import ProblemResults
+from ..utilities import basics
 from ..utilities.algebra import precisely_invert, precisely_identify_collinearity
 from ..utilities.basics import (
     Array,
@@ -103,6 +105,8 @@ class ProblemEconomy(Economy):
         micro_moments: Sequence[MicroMoment] = (),
         micro_sample_covariances: Optional[Any] = None,
         resample_agent_data: Optional[Callable[[int], Optional[Mapping]]] = None,
+        petrin_adjoint: bool = False,
+        petrin_parallel: bool = False,
     ) -> ProblemResults:
         r"""Solve the problem.
 
@@ -551,6 +555,15 @@ class ProblemEconomy(Economy):
             :math:`m \neq 0` in covariance moments :math:`E[g_{C,jt}] = E[(\xi_{jt}\omega_{jt} - m)Z_{C,jt}] = 0` where
             :math:`m` is by default zero. This can be used for sensitivity testing to see how different covariances
             may affect estimates.
+        petrin_adjoint : `bool, optional`
+            Use the joint demand, supply and survey adjoint during optimization and Hessian differences for
+            the static Petrin tutorial with :func:`pyblp.petrin.micro_moments`. Inside :func:`pyblp.parallel`,
+            the same processes perform both passes. The GMM step results, weighting updates and inference retain
+            the full forward Jacobian. Individual Jacobians in a scalar optimizer callback are unavailable (NaN).
+        petrin_parallel : `bool, optional`
+            Keep Petrin markets on the same workers throughout each optimization under :func:`pyblp.parallel`.
+            Set this alone for the original forward derivative with persistent markets. The combined adjoint
+            automatically uses these workers when a pool is active. The same tutorial restrictions apply.
         micro_moments : `sequence of MicroMoment, optional`
             Configurations for the :math:`M_M` :class:`MicroMoment` instances that will be added to the standard set of
             moments. By default, no micro moments are used, so :math:`M_M = 0`.
@@ -728,6 +741,14 @@ class ProblemEconomy(Economy):
             self, sigma, pi, rho, phi, beta, gamma, sigma_bounds, pi_bounds, rho_bounds, phi_bounds, beta_bounds,
             gamma_bounds, bounded=optimization._supports_bounds, allow_linear_nans=True
         )
+        if not isinstance(petrin_adjoint, (bool, np.bool_)):
+            raise TypeError("petrin_adjoint must be a bool.")
+        if not isinstance(petrin_parallel, (bool, np.bool_)):
+            raise TypeError("petrin_parallel must be a bool.")
+        if petrin_adjoint or petrin_parallel:
+            from .. import petrin
+            petrin.validate(self, parameters, moments, demand_moment_types, supply_moment_types,
+                            finite_differences, resample_agent_data)
         theta = parameters.compress()
         theta_bounds = parameters.compress_bounds()
         if parameters.fixed or parameters.unfixed:
@@ -862,6 +883,7 @@ class ProblemEconomy(Economy):
                 covariance_moments_mean,
                 resample_agent_data,
                 market_cache={} if cache_markets else None,
+                petrin_adjoint=petrin_adjoint,
             )
 
             # initialize optimization progress
@@ -899,6 +921,8 @@ class ProblemEconomy(Economy):
                     compute_micro_covariances=False,
                     detect_micro_collinearity=detect_micro_collinearity,
                     compute_simulation_covariances=False,
+                    scalar_only=True,
+                    petrin_workers=workers,
                 )
                 iteration_stats.append(progress.iteration_stats)
                 progress_time = time.time() - progress_start_time
@@ -916,50 +940,61 @@ class ProblemEconomy(Economy):
                     output(formatted_progress)
                 smallest_objective = min(smallest_objective, progress.objective)
                 detect_micro_collinearity = False
+                details = OptimizationProgress(progress)
+                if progress.used_petrin_adjoint:
+                    # An optimizer may inspect the scalar gradient, but there is no
+                    # observation-level derivative matrix until step completion.
+                    for name in ('xi_by_theta_jacobian', 'omega_by_theta_jacobian', 'micro_by_theta_jacobian'):
+                        setattr(details, name, np.full_like(getattr(details, name), np.nan))
                 return (
                     progress.objective,
                     progress.gradient if optimization._compute_gradient else None,
-                    OptimizationProgress(progress),
+                    details,
                 )
 
-            # optimize theta if there are parameters to optimize and this isn't the initial update step
-            optimization_stats = SolverStats()
-            optimization_start_time = optimization_end_time = time.time()
-            if parameters.P > 0 and step > 0:
-                output(f"Starting optimization ...")
-                output("")
-                theta, optimization_stats = optimization._optimize(theta, theta_bounds, wrapper)
-                status = "completed" if optimization_stats.converged else "failed"
-                optimization_end_time = time.time()
-                optimization_time = optimization_end_time - optimization_start_time
-                if not optimization_stats.converged:
-                    self._handle_errors([exceptions.ThetaConvergenceError()], error_behavior)
-                output("")
-                output(f"Optimization {status} after {format_seconds(optimization_time)}.")
+            scope = contextlib.nullcontext()
+            if (petrin_adjoint or petrin_parallel) and basics.pool is not None and step > 0:
+                from .._petrin_parallel import worker_scope
+                scope = worker_scope(self, parameters, moments, iteration, theta)
+            with scope as workers:
+                # optimize theta if there are parameters to optimize and this isn't the initial update step
+                optimization_stats = SolverStats()
+                optimization_start_time = optimization_end_time = time.time()
+                if parameters.P > 0 and step > 0:
+                    output(f"Starting optimization ...")
+                    output("")
+                    theta, optimization_stats = optimization._optimize(theta, theta_bounds, wrapper)
+                    status = "completed" if optimization_stats.converged else "failed"
+                    optimization_end_time = time.time()
+                    optimization_time = optimization_end_time - optimization_start_time
+                    if not optimization_stats.converged:
+                        self._handle_errors([exceptions.ThetaConvergenceError()], error_behavior)
+                    output("")
+                    output(f"Optimization {status} after {format_seconds(optimization_time)}.")
 
-            # identify what will be done when computing results
-            initial_step = step == 0
-            last_step = step == 2 or (method == '1s' and step == 1)
-            compute_gradient = parameters.P > 0
-            compute_hessian = compute_gradient and check_optimality == 'both' and step > 0
-            compute_micro_covariances = moments.MM > 0 and micro_moment_covariances is None
-            compute_simulation_covariances = resample_agent_data is not None
+                # identify what will be done when computing results
+                initial_step = step == 0
+                last_step = step == 2 or (method == '1s' and step == 1)
+                compute_gradient = parameters.P > 0
+                compute_hessian = compute_gradient and check_optimality == 'both' and step > 0
+                compute_micro_covariances = moments.MM > 0 and micro_moment_covariances is None
+                compute_simulation_covariances = resample_agent_data is not None
 
-            # use progress information computed at the optimal theta to compute results for the step
-            if initial_step:
-                output("Updating starting values for the weighting matrix and delta ...")
-            elif compute_hessian and not last_step:
-                output("Computing the Hessian and updating the weighting matrix ...")
-            elif compute_hessian:
-                output("Computing the Hessian and estimating standard errors ...")
-            elif not last_step:
-                output("Updating the weighting matrix ...")
-            else:
-                output("Estimating standard errors ...")
-            final_progress = compute_step_progress(
-                theta, progress, compute_gradient, compute_hessian, compute_micro_covariances,
-                detect_micro_collinearity, compute_simulation_covariances
-            )
+                # use progress information computed at the optimal theta to compute results for the step
+                if initial_step:
+                    output("Updating starting values for the weighting matrix and delta ...")
+                elif compute_hessian and not last_step:
+                    output("Computing the Hessian and updating the weighting matrix ...")
+                elif compute_hessian:
+                    output("Computing the Hessian and estimating standard errors ...")
+                elif not last_step:
+                    output("Updating the weighting matrix ...")
+                else:
+                    output("Estimating standard errors ...")
+                final_progress = compute_step_progress(
+                    theta, progress, compute_gradient, compute_hessian, compute_micro_covariances,
+                    detect_micro_collinearity, compute_simulation_covariances, petrin_workers=workers
+                )
             iteration_stats.append(final_progress.iteration_stats)
             optimization_stats.evaluations += 1
             detect_micro_collinearity = False
@@ -1033,6 +1068,9 @@ class ProblemEconomy(Economy):
         compute_simulation_covariances: bool,
         agents_override: Optional[RecArray] = None,
         market_cache: Optional[Dict[Hashable, ProblemMarket]] = None,
+        petrin_adjoint: bool = False,
+        scalar_only: bool = False,
+        petrin_workers: Any = None,
     ) -> 'Progress':
         """Compute demand- and supply-side contributions before recovering the linear parameters and structural error
         terms. Then, form the GMM objective value and its gradient. Finally, handle any errors that were encountered
@@ -1065,7 +1103,11 @@ class ProblemEconomy(Economy):
             clipped_costs = np.zeros((self.N, 1), np.bool_)
 
         # only do market-by-market computation when necessary
-        compute_jacobians = compute_gradient and not finite_differences
+        adjoint = None
+        if petrin_adjoint and scalar_only and compute_gradient and not detect_micro_collinearity:
+            from ..petrin import Adjoint
+            adjoint = Adjoint(moments, petrin_workers)
+        compute_jacobians = compute_gradient and not finite_differences and adjoint is None
         dynamic_jacobian = dynamic_omega_jacobian = None
         dynamic_failures: List[Error] = []
         if self._dynamics is not None:
@@ -1118,6 +1160,7 @@ class ProblemEconomy(Economy):
                 bool,
                 bool,
                 bool,
+                Any,
             ]:
                 """Build a market along with arguments used to compute delta, micro moment contributions, transformed
                 marginal costs, and Jacobians.
@@ -1155,6 +1198,7 @@ class ProblemEconomy(Economy):
                     compute_micro_covariances,
                     detect_micro_collinearity,
                     pricing_group_mode,
+                    adjoint,
                 )
 
             # with pricing groups, the supply side is computed at the group level: market-level contributions to each
@@ -1226,7 +1270,12 @@ class ProblemEconomy(Economy):
                     total += mapping[market_id]
                 return total.toarray() if scipy.sparse.issparse(total) else total
 
-            generator = generate_items(solve_market_ids, market_factory, ProblemMarket.solve)
+            if petrin_workers is None:
+                generator = generate_items(solve_market_ids, market_factory, ProblemMarket.solve)
+            else:
+                settings = (fp_type, shares_bounds, costs_bounds, compute_jacobians, compute_micro_covariances,
+                            detect_micro_collinearity, pricing_group_mode)
+                generator = petrin_workers.solve(sigma, pi, rho, beta, next_delta, progress, settings, adjoint)
             for t, generated_t in generator:
                 (
                     delta_t,
@@ -1665,8 +1714,26 @@ class ProblemEconomy(Economy):
         gradient = np.full_like(progress.gradient, np.nan)
         if compute_gradient:
             with np.errstate(all='ignore'):
-                mean_G = np.r_[compute_gmm_moments_jacobian_mean(jacobian_list, Z_list), micro_jacobian]
-                gradient = 2 * (mean_G.T @ W @ mean_g)
+                if adjoint is not None:
+                    # Inexact inversion, numerical reversion and singular systems
+                    # invalidate the reduction. Reuse the normal forward error path.
+                    if adjoint.matched and not errors and not clipped_shares.any():
+                        try:
+                            gradient = adjoint.gradient(self, W, mean_g)
+                        except (np.linalg.LinAlgError, scipy.linalg.LinAlgWarning, FloatingPointError):
+                            pass
+                    if not np.isfinite(gradient).all():
+                        return self._compute_progress(
+                            parameters, moments, iv, W, scale_objective, error_behavior, error_punishment,
+                            delta_behavior, iteration, fp_type, shares_bounds, costs_bounds, finite_differences,
+                            demand_moment_types, supply_moment_types, covariance_moments_mean, resample_agent_data,
+                            theta, progress, compute_gradient, compute_hessian, compute_micro_covariances,
+                            detect_micro_collinearity, compute_simulation_covariances, agents_override, market_cache,
+                            petrin_workers=petrin_workers,
+                        )
+                else:
+                    mean_G = np.r_[compute_gmm_moments_jacobian_mean(jacobian_list, Z_list), micro_jacobian]
+                    gradient = 2 * (mean_G.T @ W @ mean_g)
                 if scale_objective:
                     gradient *= self.N
 
@@ -1737,6 +1804,9 @@ class ProblemEconomy(Economy):
                     compute_micro_covariances=False,
                     detect_micro_collinearity=False,
                     compute_simulation_covariances=False,
+                    petrin_adjoint=petrin_adjoint,
+                    scalar_only=True,
+                    petrin_workers=petrin_workers,
                 )
                 return perturbed_progress.gradient
 
@@ -1799,7 +1869,7 @@ class ProblemEconomy(Economy):
             simulation_covariances = np.cov(mean_g_samples, rowvar=False)
 
         # structure progress
-        return Progress(
+        result = Progress(
             self,
             parameters,
             moments,
@@ -1830,6 +1900,8 @@ class ProblemEconomy(Economy):
             clipped_costs,
             errors,
         )
+        result.used_petrin_adjoint = adjoint is not None
+        return result
 
 
 class Problem(ProblemEconomy):
@@ -2452,6 +2524,7 @@ class Progress(InitialProgress):
     clipped_shares: Array
     clipped_costs: Array
     errors: List[Error]
+    used_petrin_adjoint: bool = False
     projected_gradient: Array
     reduced_hessian: Array
     projected_gradient_norm: Array

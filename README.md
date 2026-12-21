@@ -16,7 +16,20 @@ python3 -m venv .venv
 .venv/bin/python benchmarks/verify_results.py
 ```
 
-The version should read `1.3.0+unified.4`. Install `.[test,experiments]` to include additional research dependencies such as CasADi. See [the worked examples](examples/README.md), [paired measurements](benchmarks/unified-3.md), and [the independent Petrin adjoint](contributions/matheconlib/docs/petrin-micro/README.md). The [upstream PyBLP project](https://github.com/jeffgortmaker/pyblp) supplies the base API and sample datasets.
+The version should read `1.3.0+unified.6`. Install `.[test,experiments]` to include additional research dependencies such as CasADi. See [the worked examples](examples/README.md), [paired measurements](benchmarks/unified-3.md), and [the independent Petrin adjoint](contributions/matheconlib/docs/petrin-micro/README.md). The [upstream PyBLP project](https://github.com/jeffgortmaker/pyblp) supplies the base API and sample datasets.
+
+## Petrin demand, supply and micro moments
+
+The [six-process benchmark and exact comparisons](benchmarks/petrin-parallel.md) cover the complete two-step estimation. With the tutorial data and a new filename for each fit, run
+
+```sh
+.venv/bin/python benchmarks/petrin_fit.py adjoint-six.npz --processes 6 --adjoint
+.venv/bin/python benchmarks/petrin_fit.py forward-six.npz --processes 6 --persistent
+```
+
+With the ratios from `pyblp.petrin.micro_moments(targets)`, run `problem.solve(..., petrin_adjoint=True)` inside `with pyblp.parallel(6):` to parallelize [Victor Aguiar’s combined adjoint](https://github.com/matheconlib/matheconlib/pull/959). For the original forward derivative, pass `petrin_parallel=True` alone. Each process keeps its markets during optimization. Weighting updates and inference use full forward Jacobians in both modes. The default solver is unchanged.
+
+Each mode reproduces its own reference in the Mac benchmark. Independent forward and adjoint fits still differ slightly in floating-point arithmetic. The [original serial comparison](benchmarks/petrin-959.md) covers stock PyBLP, unified.4 and the first serial adjoint.
 
 ## Dynamic demand with Bayesian consumer beliefs
 
@@ -48,7 +61,7 @@ Bayesian estimation of the **structural parameters** is a separate choice. Pass 
 
 ## Bayesian estimation with Bernstein and Chebyshev income sieves
 
-In unified.4, use `pyblp.IncomeSieveProblem` for all three bases. When updating a script from unified.3, change the income-sieve constructor and keep the same arguments. For previously pickled models, open them with the original version and export the inputs and fitted parameters before rebuilding the model.
+Since unified.4, use `pyblp.IncomeSieveProblem` for all three bases. When updating a script from unified.3, change the income-sieve constructor and keep the same arguments. For previously pickled models, open them with the original version and export the inputs and fitted parameters before rebuilding the model.
 
 The disposable-income specification follows [*Demand Estimation with Flexible Income Effect*](https://doi.org/10.1111/joie.12406).
 
