@@ -1,6 +1,6 @@
 # Unified PyBLP examples
 
-Each script uses the installed package and generates its own data. Run these commands from the directory containing the scripts with the unified.3 wheel installed.
+Each script uses the installed package and generates its own data. Run these commands from the directory containing the scripts with the unified.4 wheel installed.
 
 ```sh
 python repurchase.py

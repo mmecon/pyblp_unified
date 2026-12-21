@@ -1,4 +1,4 @@
-"""Tests for Bernstein utility, price instruments, and counterfactual derivatives."""
+"""Tests for Bernstein and Chebyshev utility, price instruments, and counterfactual derivatives."""
 
 import numpy as np
 import pytest
@@ -43,6 +43,18 @@ def market_data():
         'nodes': np.zeros((incomes.size, 1)),
     }
     return product_data, agent_data, xi
+
+
+def test_income_sieve_public_api_and_serialization(tmp_path):
+    products, agents, _ = market_data()
+    problem = pyblp.IncomeSieveProblem(pyblp.Formulation('1 + x'), products, agents, degree=2)
+    assert 'IncomeSieveProblem' in pyblp.__all__
+    path = tmp_path / 'sieve.pkl'
+    pyblp.save_pickle(problem, path)
+    restored = pyblp.read_pickle(path)
+    assert type(restored) is pyblp.IncomeSieveProblem
+    assert restored.degree == problem.degree
+    np.testing.assert_array_equal(restored.products.ZD, problem.products.ZD)
 
 
 def test_income_sieve_recovers_quadratic_with_endogenous_prices():

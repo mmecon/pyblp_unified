@@ -20,7 +20,7 @@ import numpy as np
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('benchmark', nargs='?', type=Path, default=Path(__file__).with_name('automobile-reference'))
-    parser.add_argument('executable', nargs='?', type=Path, default=Path(sys.prefix) / 'share/pyblp/automobile-1.3.0+unified.3/fit')
+    parser.add_argument('executable', nargs='?', type=Path, default=Path(sys.prefix) / 'share/pyblp/automobile-1.3.0+unified.4/fit')
     parser.add_argument('--previous', type=Path, default=Path(sys.prefix) / 'previous/unified.2/site-packages')
     parser.add_argument('--current', type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument('--runs', type=int, default=3)
@@ -100,7 +100,7 @@ def main():
     for name in times:
         seconds = np.median(times[name])
         print(f'{name} {seconds:.6f}s, {np.median(times["previous"])/seconds:.2f}x vs unified.2, '
-              f'{np.median(times["updated"])/seconds:.2f}x vs unified.3')
+              f'{np.median(times["updated"])/seconds:.2f}x vs current')
 
 
 if __name__ == '__main__':

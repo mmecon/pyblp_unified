@@ -16,7 +16,7 @@ python3 -m venv .venv
 .venv/bin/python benchmarks/verify_results.py
 ```
 
-The version should read `1.3.0+unified.3`. Install `.[test,experiments]` to include additional research dependencies such as CasADi. See [the worked examples](examples/README.md), [paired measurements](benchmarks/unified-3.md), and [the independent Petrin adjoint](contributions/matheconlib/docs/petrin-micro/README.md). The [upstream PyBLP project](https://github.com/jeffgortmaker/pyblp) supplies the base API and sample datasets.
+The version should read `1.3.0+unified.4`. Install `.[test,experiments]` to include additional research dependencies such as CasADi. See [the worked examples](examples/README.md), [paired measurements](benchmarks/unified-3.md), and [the independent Petrin adjoint](contributions/matheconlib/docs/petrin-micro/README.md). The [upstream PyBLP project](https://github.com/jeffgortmaker/pyblp) supplies the base API and sample datasets.
 
 ## Dynamic demand with Bayesian consumer beliefs
 
@@ -48,7 +48,9 @@ Bayesian estimation of the **structural parameters** is a separate choice. Pass 
 
 ## Bayesian estimation with Bernstein and Chebyshev income sieves
 
-This archived build uses `pyblp.IncomeSieveProblem` for the income estimator. It retains the original numerical routines. The disposable-income specification follows [*Demand Estimation with Flexible Income Effect*](https://doi.org/10.1111/joie.12406).
+In unified.4, use `pyblp.IncomeSieveProblem` for all three bases. When updating a script from unified.3, change the income-sieve constructor and keep the same arguments. For previously pickled models, open them with the original version and export the inputs and fitted parameters before rebuilding the model.
+
+The disposable-income specification follows [*Demand Estimation with Flexible Income Effect*](https://doi.org/10.1111/joie.12406).
 
 The income effect is the difference between utility of disposable income after paying the price and utility of initial income. Supply agent `income` in the same units as product `prices`, integration nodes and weights, and excluded price instruments in product data. Omit price terms from the formulations because the sieve supplies the price effect. The degree requires at least that many independent excluded demand-instrument directions after partialling out controls and fixed effects.
 
@@ -139,7 +141,7 @@ The existing constructors and estimation calls enable the following optimization
 
 For a reference run, set `pyblp.options.unified_fast_paths = False` before constructing and evaluating the problem and sampler. Set it back to `True` for accelerated runs. `batched=False` on a sampler only controls contraction batching. The algorithms keep the model, grids and tolerances fixed. Floating-point reduction and factorization order can change the last digits.
 
-The [current report](benchmarks/unified-3.md) benchmarks unified.3 against unified.2 on public and synthetic data.
+The [unified.3 report](benchmarks/unified-3.md) benchmarks unified.3 against unified.2 on public and synthetic data.
 
 ## Source coverage and verification
 
