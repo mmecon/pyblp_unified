@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+.DS_Store
+*.dylib
+*.so
+*.o
+_native_cache/
+build/
+dist/
+automobile-build/

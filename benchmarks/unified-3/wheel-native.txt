@@ -1,0 +1,5 @@
+1.3.0+unified.3 …/pyblp/__init__.py
+wheel workers 1 matched all 24 stage arrays and optimizer trace
+Reported objective 245.294002713268
+wheel workers 7 matched all 24 stage arrays and optimizer trace
+Reported objective 245.294002713268

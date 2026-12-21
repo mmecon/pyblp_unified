@@ -1,0 +1,5 @@
+The reference driver, sample definitions and pilot values are from
+Victor H. Aguiar's MathEconLib automobile benchmark at revision
+9af71eb8acaa8b9aaec4d5695ed67d5e3ef0c287, docs/automobile-blp.
+https://github.com/matheconlib/matheconlib/pull/916
+Licensed under Apache 2.0. See ../../pyblp/automobile/LICENSE-APACHE.txt.

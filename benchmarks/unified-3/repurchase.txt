@@ -1,0 +1,106 @@
+Output directory checks/paired-repurchase
+1.3.0+unified.2 …/pyblp/__init__.py
+panel270 [0.26466] median 0.26466
+panel24_default_grid [1.14724] median 1.14724
+ar1_quasi [0.03941] median 0.03941
+ar1_likelihood_supply [0.50893] median 0.50893
+quasi [8.66839] median 8.66839
+likelihood_supply [2.76953] median 2.76953
+chain_quasi [4.4348] median 4.4348
+chain_likelihood_supply [9.68137] median 9.68137
+1.3.0+unified.3 …/pyblp/__init__.py
+panel270 [0.08672] median 0.08672
+panel24_default_grid [0.40373] median 0.40373
+ar1_quasi [0.01963] median 0.01963
+ar1_likelihood_supply [0.47068] median 0.47068
+quasi [4.16237] median 4.16237
+likelihood_supply [1.20533] median 1.20533
+chain_quasi [2.03694] median 2.03694
+chain_likelihood_supply [4.27802] median 4.27802
+1.3.0+unified.3 …/pyblp/__init__.py
+panel270 [0.08483] median 0.08483
+panel24_default_grid [0.49746] median 0.49746
+ar1_quasi [0.02835] median 0.02835
+ar1_likelihood_supply [0.47649] median 0.47649
+quasi [4.21666] median 4.21666
+likelihood_supply [1.13569] median 1.13569
+chain_quasi [1.97763] median 1.97763
+chain_likelihood_supply [4.21834] median 4.21834
+1.3.0+unified.2 …/pyblp/__init__.py
+panel270 [0.22867] median 0.22867
+panel24_default_grid [1.22745] median 1.22745
+ar1_quasi [0.04827] median 0.04827
+ar1_likelihood_supply [0.52835] median 0.52835
+quasi [8.20251] median 8.20251
+likelihood_supply [2.43289] median 2.43289
+chain_quasi [4.07476] median 4.07476
+chain_likelihood_supply [8.23792] median 8.23792
+1.3.0+unified.2 …/pyblp/__init__.py
+panel270 [0.24007] median 0.24007
+panel24_default_grid [1.08505] median 1.08505
+ar1_quasi [0.03648] median 0.03648
+ar1_likelihood_supply [0.51541] median 0.51541
+quasi [9.98314] median 9.98314
+likelihood_supply [2.72561] median 2.72561
+chain_quasi [5.32799] median 5.32799
+chain_likelihood_supply [9.74005] median 9.74005
+1.3.0+unified.3 …/pyblp/__init__.py
+panel270 [0.10593] median 0.10593
+panel24_default_grid [0.50264] median 0.50264
+ar1_quasi [0.02793] median 0.02793
+ar1_likelihood_supply [0.55933] median 0.55933
+quasi [4.59597] median 4.59597
+likelihood_supply [1.20618] median 1.20618
+chain_quasi [2.05651] median 2.05651
+chain_likelihood_supply [4.87834] median 4.87834
+panel270/path max absolute difference 0.0
+panel270/jacobian max absolute difference 0.0
+panel270/shares max absolute difference 0.0
+panel270/implied max absolute difference 0.0
+panel270/sensitivities max absolute difference 0.0
+panel270/probabilities max absolute difference 0.0
+panel270   0.24007s -> 0.08672s    2.77x
+panel24_default_grid/path max absolute difference 0.0
+panel24_default_grid/jacobian max absolute difference 0.0
+panel24_default_grid/shares max absolute difference 0.0
+panel24_default_grid/implied max absolute difference 0.0
+panel24_default_grid/sensitivities max absolute difference 0.0
+panel24_default_grid/probabilities max absolute difference 0.0
+panel24_default_grid   1.14724s -> 0.49746s    2.31x
+ar1_quasi/objective max absolute difference 0.0
+ar1_quasi/log_posterior max absolute difference 0.0
+ar1_quasi/beta max absolute difference 0.0
+ar1_quasi/gamma max absolute difference 0.0
+ar1_quasi   0.03941s -> 0.02793s    1.41x
+ar1_likelihood_supply/log_likelihood max absolute difference 0.0
+ar1_likelihood_supply/log_jacobian max absolute difference 0.0
+ar1_likelihood_supply/covariance max absolute difference 0.0
+ar1_likelihood_supply/linear max absolute difference 0.0
+ar1_likelihood_supply   0.51541s -> 0.47649s    1.08x
+quasi/objective max absolute difference 0.0
+quasi/log_posterior max absolute difference 0.0
+quasi/beta max absolute difference 0.0
+quasi/gamma max absolute difference 0.0
+quasi   8.66839s -> 4.21666s    2.06x
+likelihood_supply/log_likelihood max absolute difference 0.0
+likelihood_supply/log_jacobian max absolute difference 0.0
+likelihood_supply/covariance max absolute difference 0.0
+likelihood_supply/linear max absolute difference 0.0
+likelihood_supply   2.72561s -> 1.20533s    2.26x
+chain_quasi/theta max absolute difference 0.0
+chain_quasi/log_posterior max absolute difference 0.0
+chain_quasi/acceptance max absolute difference 0.0
+chain_quasi/evaluations max absolute difference 0.0
+chain_quasi/failed max absolute difference 0.0
+chain_quasi/outside max absolute difference 0.0
+chain_quasi/objective max absolute difference 0.0
+chain_quasi   4.43480s -> 2.03694s    2.18x
+chain_likelihood_supply/theta max absolute difference 0.0
+chain_likelihood_supply/log_posterior max absolute difference 0.0
+chain_likelihood_supply/acceptance max absolute difference 0.0
+chain_likelihood_supply/evaluations max absolute difference 0.0
+chain_likelihood_supply/failed max absolute difference 0.0
+chain_likelihood_supply/outside max absolute difference 0.0
+chain_likelihood_supply/log_likelihood max absolute difference 0.0
+chain_likelihood_supply   9.68137s -> 4.27802s    2.26x
+All data types, shapes and bytes match for 42 arrays.

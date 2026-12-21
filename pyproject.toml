@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pyblp"
+version = "1.3.0+unified.3"
+description = "PyBLP with static and dynamic demand, pricing groups, income sieves and Bayesian estimation"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE.txt"}
+dependencies = ["numpy>=1.23", "scipy>=1.12", "sympy>=1.7", "patsy>=0.5.1", "pyhdfe>=0.1.0", "threadpoolctl>=3"]
+
+[project.optional-dependencies]
+test = ["pytest", "pandas", "dill", "pathos", "linearmodels"]
+experiments = ["casadi", "pandas", "matplotlib"]
+
+[tool.setuptools.packages.find]
+include = ["pyblp", "pyblp.*"]
+exclude = ["*__pycache__*", "*_native_cache*"]
+
+[tool.setuptools.package-data]
+pyblp = ["data/*.csv", "_bayes_kernel.c", "markets/_bellman.c", "markets/_micro.c", "markets/kernels.rs"]
+
+"pyblp.automobile" = ["src/*.rs", "src/*.csv", "src/lbfgsb.c", "*.txt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

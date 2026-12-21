@@ -1,0 +1,10 @@
+Output directory checks/paired-petrin
+previous 1 64.90680503845215 seconds, objective 182.71952631428772
+updated 1 55.48533487319946 seconds, objective 182.71952631428772
+updated 2 55.37502574920654 seconds, objective 182.71952631428772
+previous 2 64.99872303009033 seconds, objective 182.71952631428772
+previous 3 71.98710823059082 seconds, objective 182.71952631428772
+updated 3 57.51953887939453 seconds, objective 182.71952631428772
+Medians 64.99872s -> 55.48533s, 1.171x
+Identical arrays ['theta', 'objective', 'gradient', 'delta', 'covariances', 'hessian', 'micro', 'sigma', 'pi', 'beta', 'gamma', 'W', 'converged']
+Largest absolute difference 0

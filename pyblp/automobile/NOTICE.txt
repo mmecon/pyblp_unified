@@ -1,0 +1,16 @@
+Optional mixed-logit automobile example
+
+The Rust sources and start vectors in src/ are reproduced without modification
+from Victor H. Aguiar's MathEconLib contribution, docs/automobile-blp/src,
+revision 9af71eb8acaa8b9aaec4d5695ed67d5e3ef0c287.
+https://github.com/matheconlib/matheconlib/pull/916
+https://github.com/matheconlib/matheconlib/tree/9af71eb8acaa8b9aaec4d5695ed67d5e3ef0c287/docs/automobile-blp
+The included Apache License 2.0 applies to those files.
+
+src/lbfgsb.c is SciPy 1.17.1 scipy/optimize/__lbfgsb.c, unmodified.
+Copyright (C) 2024 SciPy developers. Its license and disclaimer are at
+the top of the file. The build reproduces the upstream standalone optimizer
+configuration and links against Apple Accelerate.
+
+The Python interface is specific to this distribution. It does not imply
+endorsement by the original authors or by MathEconLib.

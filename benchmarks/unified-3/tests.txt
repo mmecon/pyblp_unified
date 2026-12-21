@@ -1,0 +1,27 @@
+Unified PyBLP 1.3.0+unified.3 wheel
+Python 3.13.13
+All 6288 test IDs accounted for across six partitions.
+Groups 0 to 4 cover core model simulations. Group 5 covers other core tests, Bayesian inference and extensions.
+
+Group  Total  Passed Skipped
+0     1449     494     955
+1     1242     406     836
+2     1035     376     659
+3     1035     354     681
+4      828     319     509
+5      699     503     196
+
+2452 passed, 3836 skipped, 0 failed.
+
+The standard suite skips cases by model structure, integration data and platform.
+For instance, iteration comparisons without heterogeneity have no applicable solver difference.
+The six partitions reported 1,261 warnings in total, including numerical diagnostics on test
+fixtures and optimizer option warnings. The suite did not treat warnings as failures.
+
+Additional checks
+All 29 newly added tests passed together in a separate focused run, including the native build.
+All 600 randomized pairs of Bellman solves converged and matched exactly.
+The separate Rust executable and wheel build matched on 24 arrays and the optimizer trace.
+The Petrin objective and gradient run with the compiled survey helper disabled matched unified.2
+on all saved numerical outputs. This exercised 442 calls to the fallback.
+The standalone Petrin example matched the 130 PyBLP derivatives within 7.1e-15.

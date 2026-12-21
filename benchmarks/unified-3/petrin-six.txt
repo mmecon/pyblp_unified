@@ -1,0 +1,8 @@
+Output directory checks/six-petrin
+previous 1 29.338082790374756 seconds, objective 182.71952631428772
+updated 1 23.51877188682556 seconds, objective 182.71952631428772
+Medians 29.33808s -> 23.51877s, 1.247x
+Identical arrays ['theta', 'objective', 'gradient', 'delta', 'covariances', 'hessian', 'micro', 'sigma', 'pi', 'beta', 'gamma', 'W', 'converged']
+Largest absolute difference 0
+times 55.48533487319946 23.51877188682556
+checks/paired-petrin/updated-0.npz checks/six-petrin/updated-0.npz arrays 14 differing []
