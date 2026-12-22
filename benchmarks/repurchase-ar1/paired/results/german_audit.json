@@ -1,0 +1,566 @@
+{
+  "previous": {
+    "reference": "dot1",
+    "trace": {
+      "start_sha256": "6250a41c576ef94cf753ec8465fdfe4e5acd2f7d32c0a8ca31bb61e4f5968c6c",
+      "draws": 2048,
+      "workers": 8,
+      "saved_checkpoints": 43,
+      "checkpoint_fields": [
+        "z",
+        "delta",
+        "path",
+        "cost",
+        "raw",
+        "hold",
+        "repeat",
+        "beta",
+        "y",
+        "Q",
+        "err",
+        "belief_err"
+      ],
+      "outer_iterates": 127,
+      "evaluation_count": 375,
+      "complete_trace_excluding_time": true,
+      "identical_endpoint_fields_per_stage": 31,
+      "identical_path": true
+    },
+    "fields": {
+      "W1": {
+        "z": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "initial": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "se": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "cov": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "free": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "J": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "D": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "S": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "grad": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "scaled_kkt": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "kkt": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "beta": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "hold": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "repeat": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "delta": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "path": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "cost": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "raw": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "y": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "Q": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "err": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "belief_err": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "ar_intercept": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "ar_slope": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "ar_sd": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "ar_raw": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "ar_wait": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "ar_relative": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "ar_max_bellman": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "W": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "W_cov": {
+          "gap": 0.0,
+          "identical": true
+        }
+      },
+      "W2": {
+        "z": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "initial": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "se": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "cov": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "free": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "J": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "D": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "S": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "grad": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "scaled_kkt": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "kkt": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "beta": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "hold": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "repeat": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "delta": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "path": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "cost": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "raw": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "y": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "Q": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "err": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "belief_err": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "ar_intercept": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "ar_slope": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "ar_sd": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "ar_raw": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "ar_wait": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "ar_relative": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "ar_max_bellman": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "W": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "W_cov": {
+          "gap": 0.0,
+          "identical": true
+        }
+      }
+    }
+  },
+  "paired": {
+    "reference": "dot1",
+    "trace": {
+      "start_sha256": "6250a41c576ef94cf753ec8465fdfe4e5acd2f7d32c0a8ca31bb61e4f5968c6c",
+      "draws": 2048,
+      "workers": 8,
+      "saved_checkpoints": 43,
+      "checkpoint_fields": [
+        "z",
+        "delta",
+        "path",
+        "cost",
+        "raw",
+        "hold",
+        "repeat",
+        "beta",
+        "y",
+        "Q",
+        "err",
+        "belief_err"
+      ],
+      "outer_iterates": 127,
+      "evaluation_count": 375,
+      "complete_trace_excluding_time": true,
+      "identical_endpoint_fields_per_stage": 31,
+      "identical_path": true
+    },
+    "fields": {
+      "W1": {
+        "z": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "initial": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "se": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "cov": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "free": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "J": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "D": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "S": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "grad": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "scaled_kkt": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "kkt": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "beta": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "hold": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "repeat": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "delta": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "path": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "cost": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "raw": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "y": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "Q": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "err": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "belief_err": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "ar_intercept": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "ar_slope": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "ar_sd": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "ar_raw": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "ar_wait": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "ar_relative": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "ar_max_bellman": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "W": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "W_cov": {
+          "gap": 0.0,
+          "identical": true
+        }
+      },
+      "W2": {
+        "z": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "initial": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "se": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "cov": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "free": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "J": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "D": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "S": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "grad": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "scaled_kkt": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "kkt": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "beta": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "hold": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "repeat": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "delta": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "path": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "cost": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "raw": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "y": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "Q": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "err": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "belief_err": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "ar_intercept": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "ar_slope": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "ar_sd": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "ar_raw": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "ar_wait": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "ar_relative": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "ar_max_bellman": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "W": {
+          "gap": 0.0,
+          "identical": true
+        },
+        "W_cov": {
+          "gap": 0.0,
+          "identical": true
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1370 @@
+{
+  "initial": {
+    "W1": {
+      "G": [
+        "<f8",
+        [
+          73,
+          38
+        ],
+        "d1d35e0ddc0d4c328c956a0faf63e72707c1f34120bbd0ca333c86cca1cee8c2"
+      ],
+      "W": [
+        "<f8",
+        [
+          73,
+          73
+        ],
+        "f6d9c8be6bec87ffdfd0117ab328cf510e9af2b3bf160641b9f36231728e48ed"
+      ],
+      "bellman": [
+        "<f8",
+        [],
+        "c5b949aabf1672e64181c35fd134ff5bb4bed865d63818f69789c23ca6360070"
+      ],
+      "clips": [
+        "<i8",
+        [],
+        "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+      ],
+      "coef": [
+        "<f8",
+        [
+          25
+        ],
+        "31df1bb0d7163903442bb81217cad11ab153e86cfa45a19baaa818f3508464f9"
+      ],
+      "cost": [
+        "<f8",
+        [
+          2407
+        ],
+        "881a152304d8fd7ecac2bd2b767dd2be80ed03391ff4919acd3f5fcd032bd305"
+      ],
+      "cov": [
+        "<f8",
+        [
+          38,
+          38
+        ],
+        "d3623fe4f8c30d0f744120a56615d757a597899e3de7cbab066f018aaffc72f2"
+      ],
+      "d": [
+        "<f8",
+        [
+          2407
+        ],
+        "8af3313317ddaba6b1492a769e0ba3b1c4adb534851ebc6827cfed83ce46939b"
+      ],
+      "fallbacks": [
+        "<i8",
+        [],
+        "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+      ],
+      "foc": [
+        "<f8",
+        [],
+        "42b8ea29dead1e217b35ea14271b7fafa93368343dc07b119d15d746fdc01988"
+      ],
+      "free": [
+        "|b1",
+        [
+          38
+        ],
+        "3fea653723dc7414de78df193bba18a242e09ed493e6ec0da8b02bf11267cfbc"
+      ],
+      "gap": [
+        "<f8",
+        [],
+        "19be199d4e9e1e70562066c5240cac3781a0e9077fd9dd1184cdfc6991c5469b"
+      ],
+      "hold": [
+        "<f8",
+        [
+          13
+        ],
+        "7706fa983831740e3c4e0a8aa52f4f4553bce94f3ef3305b1147784f595aea25"
+      ],
+      "iters": [
+        "<i8",
+        [],
+        "d86e8112f3c4c4442126f8e9f44f16867da487f29052bf91b810457db34209a4"
+      ],
+      "kkt": [
+        "<f8",
+        [],
+        "e4e64fa5a674e3ba7f4dcb1b6dfb21c60463c6e93d11fc4ff012f2112c615729"
+      ],
+      "logs": [
+        "<f8",
+        [
+          2407
+        ],
+        "12fa0f4d34018956e9f679d17b03b33df79f3062183efdd878a41b7547e8436a"
+      ],
+      "micro": [
+        "<f8",
+        [
+          10
+        ],
+        "d80f1de16f2e5f600782c37c9bab3f812d86e9725153176d207af7378ba6172e"
+      ],
+      "moments": [
+        "<f8",
+        [
+          73
+        ],
+        "a2340f085790fcb2d17042a3e8875e4324d0bba4560809046b1cac6ea5475c2d"
+      ],
+      "path_gap": [
+        "<f8",
+        [],
+        "518a3010f4b17687be5893ce404e022e69c462ffdd0ef4e999866506e656dc5c"
+      ],
+      "q": [
+        "<f8",
+        [],
+        "c835e3b0bd090647108993bf3063ba17831018a1faaea4a1d012e493dbdabc94"
+      ],
+      "r": [
+        "<f8",
+        [
+          73
+        ],
+        "de845ac7cf4698c47bd86423a49dcd4108ef7c0d1b2b51978e47df9c0038c5c3"
+      ],
+      "rank": [
+        "<i8",
+        [],
+        "427b4d443e4c7f008af332e9acfc1539b4369ddc4f1915eea321a96caab10798"
+      ],
+      "repeat": [
+        "<f8",
+        [
+          13
+        ],
+        "82e255286dcb6a69b9b5f16c2306e6f0808fa673a2b8357a7bcf1598c2c74ae7"
+      ],
+      "residual": [
+        "<f8",
+        [],
+        "518a3010f4b17687be5893ce404e022e69c462ffdd0ef4e999866506e656dc5c"
+      ],
+      "se": [
+        "<f8",
+        [
+          38
+        ],
+        "579b4599e2381ce8fcdfc87c1f580b16859690d2891ef124ddec5f232011eddc"
+      ],
+      "seed": [
+        "<f8",
+        [
+          15407
+        ],
+        "85e74dcf1b81de4649f3466dd0ae1d5a1e053ffcb355b30e677e183233097c23"
+      ],
+      "success": [
+        "|b1",
+        [],
+        "4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a"
+      ],
+      "z": [
+        "<f8",
+        [
+          13
+        ],
+        "64247352efd90eb397a213a790549ef89617cc2a179a14aafa2f9084a528a0c4"
+      ]
+    },
+    "W1_derivatives.json": "b0a74e94c53d526f2a7349dadae7a73971db3b594a95e8a2466e93afc8d5efe2",
+    "W2": {
+      "G": [
+        "<f8",
+        [
+          73,
+          38
+        ],
+        "9437ef7a4ea65162f1ab049e973bcafe761542cdcacaffe3a65ad01cb8ea48bd"
+      ],
+      "W": [
+        "<f8",
+        [
+          73,
+          73
+        ],
+        "bd0f2913a4e7b60b35f3c75cb1fb17af9daca0e920c7333ce327cec2d5c819a9"
+      ],
+      "bellman": [
+        "<f8",
+        [],
+        "1b16127ff2d206af6740fc4352dc74c08a0cc60702f7de0d0941d379d5803550"
+      ],
+      "clips": [
+        "<i8",
+        [],
+        "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+      ],
+      "coef": [
+        "<f8",
+        [
+          25
+        ],
+        "4060a45e912c16c1cabe49bc3746e5cd0e4091088d2b2c509b67ed60ac04cb8c"
+      ],
+      "cost": [
+        "<f8",
+        [
+          2407
+        ],
+        "32dba1c0ed9d3dd5fd71d9a3bed98d5235e6be3308cf72e64e4e412ea5efc6ee"
+      ],
+      "cov": [
+        "<f8",
+        [
+          38,
+          38
+        ],
+        "203e4473b5f163003a368ef9203a6153507aee7a13a8200a088628c8a0baf3e7"
+      ],
+      "d": [
+        "<f8",
+        [
+          2407
+        ],
+        "7b104e7b817205d777b18c2e53109b68839aecf363a5a7de94d4a4bcad5dd717"
+      ],
+      "fallbacks": [
+        "<i8",
+        [],
+        "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+      ],
+      "foc": [
+        "<f8",
+        [],
+        "f8bff3bce8051b73ad08d14c2e69d4737b9037d00e73410b1042858431517527"
+      ],
+      "free": [
+        "|b1",
+        [
+          38
+        ],
+        "3fea653723dc7414de78df193bba18a242e09ed493e6ec0da8b02bf11267cfbc"
+      ],
+      "gap": [
+        "<f8",
+        [],
+        "2aecff20a67e64c812563b60fd1c25eca2d5e27569c02db82d8161286e0584d7"
+      ],
+      "hold": [
+        "<f8",
+        [
+          13
+        ],
+        "a906bc6d827452484cd6286c0a6f18c1fcf9dfc3a0c465478462b074d9372dd0"
+      ],
+      "iters": [
+        "<i8",
+        [],
+        "d86e8112f3c4c4442126f8e9f44f16867da487f29052bf91b810457db34209a4"
+      ],
+      "kkt": [
+        "<f8",
+        [],
+        "f2ec2579d22aaf92a008fb00c1a5d79e2c5fe7e3277af385481c4d932b699083"
+      ],
+      "logs": [
+        "<f8",
+        [
+          2407
+        ],
+        "e27b2e1f23a407504258f19c5332d26597e76d9fccb407a1f8b3a5c7eaac755e"
+      ],
+      "micro": [
+        "<f8",
+        [
+          10
+        ],
+        "8545a06bb58cd9a05c97a75a9421f48f1cd25ad081373d1bd01ef0a4a18f9b3e"
+      ],
+      "moments": [
+        "<f8",
+        [
+          73
+        ],
+        "15db479cb072120ad11076b5978c6d801c44cd5d6cb986c5266dcdab753a1f5d"
+      ],
+      "path_gap": [
+        "<f8",
+        [],
+        "ead8c1e988fa7a604bd34d436609ede150c2978747e374336e8885698cafe84a"
+      ],
+      "q": [
+        "<f8",
+        [],
+        "8af9ccd400d00a0ef20e2fb83746c642e257c40986a49931e379c1779f3f42d8"
+      ],
+      "r": [
+        "<f8",
+        [
+          73
+        ],
+        "5d9370cfb500262388a26acd0c409f8c2c64f2994c6b65ba90603b3249360a92"
+      ],
+      "rank": [
+        "<i8",
+        [],
+        "427b4d443e4c7f008af332e9acfc1539b4369ddc4f1915eea321a96caab10798"
+      ],
+      "repeat": [
+        "<f8",
+        [
+          13
+        ],
+        "bcbbb067f0063db971c7074c1c6663bb9cae7e1726cb1297679df72ffbb60e4d"
+      ],
+      "residual": [
+        "<f8",
+        [],
+        "7020d343b703f8a28d1b7c4fc03d36c48d4be9d908c4ff9aadda435a3a3b7231"
+      ],
+      "se": [
+        "<f8",
+        [
+          38
+        ],
+        "8d46f863e8ecb2f28452e357cef752aac735132b9a88c8e94640ca07a830cbda"
+      ],
+      "seed": [
+        "<f8",
+        [
+          15407
+        ],
+        "0323689f086a1ad2d6e5c8e50b87c269c00d7634a6ee2dd15e02bb84492ff93b"
+      ],
+      "success": [
+        "|b1",
+        [],
+        "4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a"
+      ],
+      "z": [
+        "<f8",
+        [
+          13
+        ],
+        "82f34931c39968267d4867b5e8647d4ef95a6dbbd0a438158a1ede6715b8adac"
+      ]
+    },
+    "W2_derivatives.json": "163a021d4da2c33568730ce04ed359557f3932728f0fefcfbc4f99dc2aaaaebb",
+    "calls.csv": [
+      89,
+      "ae48b7da6a2f7fa2783e4670370f468414c639ab26184a975771692791fe25ac"
+    ],
+    "counters_and_status": {
+      "counters": {
+        "fallback": 4,
+        "fit_directions": 375,
+        "newton": 423,
+        "reused_terminal_map": 78
+      },
+      "cycles": 1019,
+      "derivative_maps": 453,
+      "endpoint_fd": "0",
+      "evals": 89,
+      "failed_trials": 0,
+      "starts": "fresh",
+      "status": [
+        true,
+        true
+      ]
+    },
+    "derivatives.csv": [
+      78,
+      "6074ca499011e9d9da65f530459208438d03aaa00b4cab999014f77f67556957"
+    ],
+    "pilot": {
+      "bellman": [
+        "<f8",
+        [],
+        "859cf393db327f017f07e314f4acf001ab4331d445939db33a3dabb1298a7352"
+      ],
+      "clips": [
+        "<i8",
+        [],
+        "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+      ],
+      "coef": [
+        "<f8",
+        [
+          25
+        ],
+        "0491a65883a4835bf1d928993280683205b2e5c3fe712d8abd784e18985cdeb3"
+      ],
+      "cost": [
+        "<f8",
+        [
+          2407
+        ],
+        "86ea090c257c1b06638d814660f15bf6741319847c0bd8d00a81a3a435658cfa"
+      ],
+      "d": [
+        "<f8",
+        [
+          2407
+        ],
+        "cc2648b1f1f43fc260ca29de7a5f00cfea424dcf408603c6f62d8ed3e7d6f0ac"
+      ],
+      "fallbacks": [
+        "<i8",
+        [],
+        "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+      ],
+      "foc": [
+        "<f8",
+        [],
+        "05d73291a8caa6476a8e4d909ab027f4a38ec13def44f73b358fc6cb48ee182e"
+      ],
+      "gap": [
+        "<f8",
+        [],
+        "a605f2b895f24e077b8cd278b9eec1918a7e8b947d8ebd29f369f06d4609ad89"
+      ],
+      "hold": [
+        "<f8",
+        [
+          13
+        ],
+        "ea1d0e03f6e27caa8f15f1efb7fd53ecfd74512ae7cd5a81fd6e115449da551e"
+      ],
+      "iters": [
+        "<i8",
+        [],
+        "7c9fa136d4413fa6173637e883b6998d32e1d675f88cddff9dcbcf331820f4b8"
+      ],
+      "logs": [
+        "<f8",
+        [
+          2407
+        ],
+        "74f5b50d0dc15f41b7ff41eeb91423dca6b74719511700a367bd4d995ff5b1ee"
+      ],
+      "micro": [
+        "<f8",
+        [
+          10
+        ],
+        "bb1786fbb0762809bd645001c41934238cbb525e1228bf8ad8d3fd2f10ecf60e"
+      ],
+      "moments": [
+        "<f8",
+        [
+          73
+        ],
+        "f15790a29efd494a044fbe683340f8b27dca10cf6beedcf92b74f478396b0f7b"
+      ],
+      "path_gap": [
+        "<f8",
+        [],
+        "5975f06b0ea24a72ccc4c8dbd6f019e8265a6137e047d7f4bf0b87e0d0769ed9"
+      ],
+      "q": [
+        "<f8",
+        [],
+        "443a2d6101be4c08e103ccd9083320199a2f22386d96131bece8e8bb1c21fbdb"
+      ],
+      "r": [
+        "<f8",
+        [
+          73
+        ],
+        "3d74dda122dea12f267d11e3568363421da46762bfa3305109f8bf6f053a6a2a"
+      ],
+      "repeat": [
+        "<f8",
+        [
+          13
+        ],
+        "46b47caece4c80b231d091158b7f14f8292a47b0dfaa7927b8d66fd04e638122"
+      ],
+      "residual": [
+        "<f8",
+        [],
+        "5975f06b0ea24a72ccc4c8dbd6f019e8265a6137e047d7f4bf0b87e0d0769ed9"
+      ],
+      "seed": [
+        "<f8",
+        [
+          15407
+        ],
+        "c3de764adeb6a738811f7a1e0e00e85a6927c12e827f3005f56e089c0e46989a"
+      ],
+      "z": [
+        "<f8",
+        [
+          13
+        ],
+        "53620b4865b50df8e5340a15bf0620ee20cedc63f59a33101d252ac32328fa31"
+      ]
+    },
+    "pilot_search": {
+      "G": [
+        "<f8",
+        [
+          73,
+          38
+        ],
+        "58489cee3b46c5f80950b9d3374e46681f3e299aeace74bce974dc84d8bdce9d"
+      ],
+      "W": [
+        "<f8",
+        [
+          73,
+          73
+        ],
+        "b9aff4be78ba6e07f3216c602a43458481abcfb145b6768b3a710437d6531813"
+      ],
+      "bellman": [
+        "<f8",
+        [],
+        "859cf393db327f017f07e314f4acf001ab4331d445939db33a3dabb1298a7352"
+      ],
+      "clips": [
+        "<i8",
+        [],
+        "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+      ],
+      "coef": [
+        "<f8",
+        [
+          25
+        ],
+        "0491a65883a4835bf1d928993280683205b2e5c3fe712d8abd784e18985cdeb3"
+      ],
+      "cost": [
+        "<f8",
+        [
+          2407
+        ],
+        "86ea090c257c1b06638d814660f15bf6741319847c0bd8d00a81a3a435658cfa"
+      ],
+      "cov": [
+        "<f8",
+        [
+          38,
+          38
+        ],
+        "b9c5b850010d30daca70ce182708e196988148180f35e8f6e96e4f354de865e4"
+      ],
+      "d": [
+        "<f8",
+        [
+          2407
+        ],
+        "cc2648b1f1f43fc260ca29de7a5f00cfea424dcf408603c6f62d8ed3e7d6f0ac"
+      ],
+      "fallbacks": [
+        "<i8",
+        [],
+        "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+      ],
+      "foc": [
+        "<f8",
+        [],
+        "05d73291a8caa6476a8e4d909ab027f4a38ec13def44f73b358fc6cb48ee182e"
+      ],
+      "free": [
+        "|b1",
+        [
+          38
+        ],
+        "3fea653723dc7414de78df193bba18a242e09ed493e6ec0da8b02bf11267cfbc"
+      ],
+      "gap": [
+        "<f8",
+        [],
+        "a605f2b895f24e077b8cd278b9eec1918a7e8b947d8ebd29f369f06d4609ad89"
+      ],
+      "hold": [
+        "<f8",
+        [
+          13
+        ],
+        "ea1d0e03f6e27caa8f15f1efb7fd53ecfd74512ae7cd5a81fd6e115449da551e"
+      ],
+      "iters": [
+        "<i8",
+        [],
+        "7c9fa136d4413fa6173637e883b6998d32e1d675f88cddff9dcbcf331820f4b8"
+      ],
+      "kkt": [
+        "<f8",
+        [],
+        "99fddb920cedbe755a42013e1d084a62dc39b8cd5742a4076390e2d6c76e4b12"
+      ],
+      "logs": [
+        "<f8",
+        [
+          2407
+        ],
+        "74f5b50d0dc15f41b7ff41eeb91423dca6b74719511700a367bd4d995ff5b1ee"
+      ],
+      "micro": [
+        "<f8",
+        [
+          10
+        ],
+        "bb1786fbb0762809bd645001c41934238cbb525e1228bf8ad8d3fd2f10ecf60e"
+      ],
+      "moments": [
+        "<f8",
+        [
+          73
+        ],
+        "f15790a29efd494a044fbe683340f8b27dca10cf6beedcf92b74f478396b0f7b"
+      ],
+      "path_gap": [
+        "<f8",
+        [],
+        "5975f06b0ea24a72ccc4c8dbd6f019e8265a6137e047d7f4bf0b87e0d0769ed9"
+      ],
+      "q": [
+        "<f8",
+        [],
+        "443a2d6101be4c08e103ccd9083320199a2f22386d96131bece8e8bb1c21fbdb"
+      ],
+      "r": [
+        "<f8",
+        [
+          73
+        ],
+        "3d74dda122dea12f267d11e3568363421da46762bfa3305109f8bf6f053a6a2a"
+      ],
+      "rank": [
+        "<i8",
+        [],
+        "427b4d443e4c7f008af332e9acfc1539b4369ddc4f1915eea321a96caab10798"
+      ],
+      "repeat": [
+        "<f8",
+        [
+          13
+        ],
+        "46b47caece4c80b231d091158b7f14f8292a47b0dfaa7927b8d66fd04e638122"
+      ],
+      "residual": [
+        "<f8",
+        [],
+        "5975f06b0ea24a72ccc4c8dbd6f019e8265a6137e047d7f4bf0b87e0d0769ed9"
+      ],
+      "se": [
+        "<f8",
+        [
+          38
+        ],
+        "ccdad450db9aac13fe47356fce6a8ddbd01cea5d7a51bd15bc518eb9d53f5a05"
+      ],
+      "seed": [
+        "<f8",
+        [
+          15407
+        ],
+        "c3de764adeb6a738811f7a1e0e00e85a6927c12e827f3005f56e089c0e46989a"
+      ],
+      "success": [
+        "|b1",
+        [],
+        "4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a"
+      ],
+      "z": [
+        "<f8",
+        [
+          13
+        ],
+        "53620b4865b50df8e5340a15bf0620ee20cedc63f59a33101d252ac32328fa31"
+      ]
+    }
+  },
+  "refined": {
+    "W1": {
+      "G": [
+        "<f8",
+        [
+          73,
+          38
+        ],
+        "d1d35e0ddc0d4c328c956a0faf63e72707c1f34120bbd0ca333c86cca1cee8c2"
+      ],
+      "W": [
+        "<f8",
+        [
+          73,
+          73
+        ],
+        "f6d9c8be6bec87ffdfd0117ab328cf510e9af2b3bf160641b9f36231728e48ed"
+      ],
+      "bellman": [
+        "<f8",
+        [],
+        "c5b949aabf1672e64181c35fd134ff5bb4bed865d63818f69789c23ca6360070"
+      ],
+      "clips": [
+        "<i8",
+        [],
+        "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+      ],
+      "coef": [
+        "<f8",
+        [
+          25
+        ],
+        "31df1bb0d7163903442bb81217cad11ab153e86cfa45a19baaa818f3508464f9"
+      ],
+      "cost": [
+        "<f8",
+        [
+          2407
+        ],
+        "881a152304d8fd7ecac2bd2b767dd2be80ed03391ff4919acd3f5fcd032bd305"
+      ],
+      "cov": [
+        "<f8",
+        [
+          38,
+          38
+        ],
+        "d3623fe4f8c30d0f744120a56615d757a597899e3de7cbab066f018aaffc72f2"
+      ],
+      "d": [
+        "<f8",
+        [
+          2407
+        ],
+        "8af3313317ddaba6b1492a769e0ba3b1c4adb534851ebc6827cfed83ce46939b"
+      ],
+      "fallbacks": [
+        "<i8",
+        [],
+        "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+      ],
+      "foc": [
+        "<f8",
+        [],
+        "42b8ea29dead1e217b35ea14271b7fafa93368343dc07b119d15d746fdc01988"
+      ],
+      "free": [
+        "|b1",
+        [
+          38
+        ],
+        "3fea653723dc7414de78df193bba18a242e09ed493e6ec0da8b02bf11267cfbc"
+      ],
+      "gap": [
+        "<f8",
+        [],
+        "19be199d4e9e1e70562066c5240cac3781a0e9077fd9dd1184cdfc6991c5469b"
+      ],
+      "hold": [
+        "<f8",
+        [
+          13
+        ],
+        "7706fa983831740e3c4e0a8aa52f4f4553bce94f3ef3305b1147784f595aea25"
+      ],
+      "iters": [
+        "<i8",
+        [],
+        "d86e8112f3c4c4442126f8e9f44f16867da487f29052bf91b810457db34209a4"
+      ],
+      "kkt": [
+        "<f8",
+        [],
+        "e4e64fa5a674e3ba7f4dcb1b6dfb21c60463c6e93d11fc4ff012f2112c615729"
+      ],
+      "logs": [
+        "<f8",
+        [
+          2407
+        ],
+        "12fa0f4d34018956e9f679d17b03b33df79f3062183efdd878a41b7547e8436a"
+      ],
+      "micro": [
+        "<f8",
+        [
+          10
+        ],
+        "d80f1de16f2e5f600782c37c9bab3f812d86e9725153176d207af7378ba6172e"
+      ],
+      "moments": [
+        "<f8",
+        [
+          73
+        ],
+        "a2340f085790fcb2d17042a3e8875e4324d0bba4560809046b1cac6ea5475c2d"
+      ],
+      "path_gap": [
+        "<f8",
+        [],
+        "518a3010f4b17687be5893ce404e022e69c462ffdd0ef4e999866506e656dc5c"
+      ],
+      "q": [
+        "<f8",
+        [],
+        "c835e3b0bd090647108993bf3063ba17831018a1faaea4a1d012e493dbdabc94"
+      ],
+      "r": [
+        "<f8",
+        [
+          73
+        ],
+        "de845ac7cf4698c47bd86423a49dcd4108ef7c0d1b2b51978e47df9c0038c5c3"
+      ],
+      "rank": [
+        "<i8",
+        [],
+        "427b4d443e4c7f008af332e9acfc1539b4369ddc4f1915eea321a96caab10798"
+      ],
+      "repeat": [
+        "<f8",
+        [
+          13
+        ],
+        "82e255286dcb6a69b9b5f16c2306e6f0808fa673a2b8357a7bcf1598c2c74ae7"
+      ],
+      "residual": [
+        "<f8",
+        [],
+        "518a3010f4b17687be5893ce404e022e69c462ffdd0ef4e999866506e656dc5c"
+      ],
+      "se": [
+        "<f8",
+        [
+          38
+        ],
+        "579b4599e2381ce8fcdfc87c1f580b16859690d2891ef124ddec5f232011eddc"
+      ],
+      "seed": [
+        "<f8",
+        [
+          15407
+        ],
+        "85e74dcf1b81de4649f3466dd0ae1d5a1e053ffcb355b30e677e183233097c23"
+      ],
+      "success": [
+        "|b1",
+        [],
+        "4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a"
+      ],
+      "z": [
+        "<f8",
+        [
+          13
+        ],
+        "64247352efd90eb397a213a790549ef89617cc2a179a14aafa2f9084a528a0c4"
+      ]
+    },
+    "W2": {
+      "G": [
+        "<f8",
+        [
+          73,
+          38
+        ],
+        "fe118eea1b9c4d30044645752d1e5b223701f592f3e2eb68b8c41384c2092d2d"
+      ],
+      "W": [
+        "<f8",
+        [
+          73,
+          73
+        ],
+        "bd0f2913a4e7b60b35f3c75cb1fb17af9daca0e920c7333ce327cec2d5c819a9"
+      ],
+      "bellman": [
+        "<f8",
+        [],
+        "323025646807ce71e3aa1cc67b11f85dd81546554ff3050d58eefd72343d01ba"
+      ],
+      "clips": [
+        "<i8",
+        [],
+        "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+      ],
+      "coef": [
+        "<f8",
+        [
+          25
+        ],
+        "d8bbb6d78e5eeac0b170224eabbe1ca15834d9e87fcfec8e6703bd6d3bbfd31b"
+      ],
+      "cost": [
+        "<f8",
+        [
+          2407
+        ],
+        "44dd3f7c0ab30374069fe833fa2e1182f9d4621cb87e182f653458eff181711c"
+      ],
+      "cov": [
+        "<f8",
+        [
+          38,
+          38
+        ],
+        "899e60bcdbb4208d51e7e33b550535aecce7d1bf0c49474466f36ee047f43863"
+      ],
+      "d": [
+        "<f8",
+        [
+          2407
+        ],
+        "7b5d27371adbe593cf190878c98f5fdf30a1405d6ed91ad1188fd6a1d04c05b3"
+      ],
+      "fallbacks": [
+        "<i8",
+        [],
+        "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+      ],
+      "foc": [
+        "<f8",
+        [],
+        "654d94b08692bf6b872c995444932956f800bafb6d30831c3903f78b2e6ec17b"
+      ],
+      "free": [
+        "|b1",
+        [
+          38
+        ],
+        "3fea653723dc7414de78df193bba18a242e09ed493e6ec0da8b02bf11267cfbc"
+      ],
+      "gap": [
+        "<f8",
+        [],
+        "39349ee965b1114b3358bf434a5a5f0153e935235d6fd2a042a6e4aa827cf752"
+      ],
+      "hold": [
+        "<f8",
+        [
+          13
+        ],
+        "2a5c9d8553015c7a32619f96793619c531c9781a896b4eeee95bf0809b172443"
+      ],
+      "iters": [
+        "<i8",
+        [],
+        "7c9fa136d4413fa6173637e883b6998d32e1d675f88cddff9dcbcf331820f4b8"
+      ],
+      "kkt": [
+        "<f8",
+        [],
+        "06ced4d80703b98f596c0b5ebbb241ed680f72e6d9771ab27674dc11242f0505"
+      ],
+      "logs": [
+        "<f8",
+        [
+          2407
+        ],
+        "66559463b241d3e502b764cd63a9c38c9f9ad598322db11c803da0a2aaeef1b6"
+      ],
+      "micro": [
+        "<f8",
+        [
+          10
+        ],
+        "f6f6725819e68911c9e071698541ea94287d704e9799a1ac53bbdda5c0b4bd48"
+      ],
+      "moments": [
+        "<f8",
+        [
+          73
+        ],
+        "a1fbafb9699a5a4177da3057849cace657fe95ce2cb4e92a554c6b6162e59193"
+      ],
+      "path_gap": [
+        "<f8",
+        [],
+        "d8ae66ed50c753ee9745cf0889f8062b5cd9c9e136e8fc5f5189826556854c12"
+      ],
+      "q": [
+        "<f8",
+        [],
+        "b3880b6f9f595e0a5d4a552ef743b42851f19006ddbde382f038808e3924a1dc"
+      ],
+      "r": [
+        "<f8",
+        [
+          73
+        ],
+        "1ff9ac6ce93a460cab36e46b72538269f7b91158412584b0acaf2949824dedf3"
+      ],
+      "rank": [
+        "<i8",
+        [],
+        "427b4d443e4c7f008af332e9acfc1539b4369ddc4f1915eea321a96caab10798"
+      ],
+      "repeat": [
+        "<f8",
+        [
+          13
+        ],
+        "1f053f05e827376a8bf5bcf8e448290e45c3af9556fa1059a3f7c84fcb61bc8b"
+      ],
+      "residual": [
+        "<f8",
+        [],
+        "ea3fea89dafb6c012a613474500b09fcd532f88cc37ef1213dce34dc8b5c267f"
+      ],
+      "se": [
+        "<f8",
+        [
+          38
+        ],
+        "2094c2bc4c873db625eb95c57d6fa9905c488c560ee7240f2b7f788955088afa"
+      ],
+      "seed": [
+        "<f8",
+        [
+          15407
+        ],
+        "96dad0aa41836b8457a47246529ffe6e7fa7335c8caf97dd9fbe72f5261a3ee9"
+      ],
+      "success": [
+        "|b1",
+        [],
+        "4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a"
+      ],
+      "z": [
+        "<f8",
+        [
+          13
+        ],
+        "2c10b8e780c3279a4eb67805a850550b1c0915f14cb9a2b324e1393cbaf9a4b6"
+      ]
+    },
+    "calls.csv": [
+      98,
+      "f11c488a0e2e304d23bce32d607dda28e40a32742f2a773a9548cb4e3332ab6e"
+    ],
+    "counters_and_status": {
+      "cycles": 1051,
+      "derivative_maps": 519,
+      "evals": 98,
+      "exact_W2_weight": true,
+      "failed_trials": 0,
+      "gradient": 0.0001314415919653346,
+      "inside": -0.7282361553116357,
+      "inside_se": 1.7535483247432568,
+      "objective": 206.42981521587527,
+      "optimizer_message": "Optimization terminated successfully.",
+      "starts": "continuation of fresh fit",
+      "status": [
+        true,
+        true
+      ]
+    },
+    "derivatives.csv": [
+      87,
+      "45f71389017407c6ae09a69ef8925cf9004e6696c0d1548484fa585ad4c8b9cb"
+    ],
+    "pilot": {
+      "bellman": [
+        "<f8",
+        [],
+        "859cf393db327f017f07e314f4acf001ab4331d445939db33a3dabb1298a7352"
+      ],
+      "clips": [
+        "<i8",
+        [],
+        "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+      ],
+      "coef": [
+        "<f8",
+        [
+          25
+        ],
+        "0491a65883a4835bf1d928993280683205b2e5c3fe712d8abd784e18985cdeb3"
+      ],
+      "cost": [
+        "<f8",
+        [
+          2407
+        ],
+        "86ea090c257c1b06638d814660f15bf6741319847c0bd8d00a81a3a435658cfa"
+      ],
+      "d": [
+        "<f8",
+        [
+          2407
+        ],
+        "cc2648b1f1f43fc260ca29de7a5f00cfea424dcf408603c6f62d8ed3e7d6f0ac"
+      ],
+      "fallbacks": [
+        "<i8",
+        [],
+        "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+      ],
+      "foc": [
+        "<f8",
+        [],
+        "05d73291a8caa6476a8e4d909ab027f4a38ec13def44f73b358fc6cb48ee182e"
+      ],
+      "gap": [
+        "<f8",
+        [],
+        "a605f2b895f24e077b8cd278b9eec1918a7e8b947d8ebd29f369f06d4609ad89"
+      ],
+      "hold": [
+        "<f8",
+        [
+          13
+        ],
+        "ea1d0e03f6e27caa8f15f1efb7fd53ecfd74512ae7cd5a81fd6e115449da551e"
+      ],
+      "iters": [
+        "<i8",
+        [],
+        "7c9fa136d4413fa6173637e883b6998d32e1d675f88cddff9dcbcf331820f4b8"
+      ],
+      "logs": [
+        "<f8",
+        [
+          2407
+        ],
+        "74f5b50d0dc15f41b7ff41eeb91423dca6b74719511700a367bd4d995ff5b1ee"
+      ],
+      "micro": [
+        "<f8",
+        [
+          10
+        ],
+        "bb1786fbb0762809bd645001c41934238cbb525e1228bf8ad8d3fd2f10ecf60e"
+      ],
+      "moments": [
+        "<f8",
+        [
+          73
+        ],
+        "f15790a29efd494a044fbe683340f8b27dca10cf6beedcf92b74f478396b0f7b"
+      ],
+      "path_gap": [
+        "<f8",
+        [],
+        "5975f06b0ea24a72ccc4c8dbd6f019e8265a6137e047d7f4bf0b87e0d0769ed9"
+      ],
+      "q": [
+        "<f8",
+        [],
+        "443a2d6101be4c08e103ccd9083320199a2f22386d96131bece8e8bb1c21fbdb"
+      ],
+      "r": [
+        "<f8",
+        [
+          73
+        ],
+        "3d74dda122dea12f267d11e3568363421da46762bfa3305109f8bf6f053a6a2a"
+      ],
+      "repeat": [
+        "<f8",
+        [
+          13
+        ],
+        "46b47caece4c80b231d091158b7f14f8292a47b0dfaa7927b8d66fd04e638122"
+      ],
+      "residual": [
+        "<f8",
+        [],
+        "5975f06b0ea24a72ccc4c8dbd6f019e8265a6137e047d7f4bf0b87e0d0769ed9"
+      ],
+      "seed": [
+        "<f8",
+        [
+          15407
+        ],
+        "c3de764adeb6a738811f7a1e0e00e85a6927c12e827f3005f56e089c0e46989a"
+      ],
+      "z": [
+        "<f8",
+        [
+          13
+        ],
+        "53620b4865b50df8e5340a15bf0620ee20cedc63f59a33101d252ac32328fa31"
+      ]
+    },
+    "pilot_search": {
+      "G": [
+        "<f8",
+        [
+          73,
+          38
+        ],
+        "58489cee3b46c5f80950b9d3374e46681f3e299aeace74bce974dc84d8bdce9d"
+      ],
+      "W": [
+        "<f8",
+        [
+          73,
+          73
+        ],
+        "b9aff4be78ba6e07f3216c602a43458481abcfb145b6768b3a710437d6531813"
+      ],
+      "bellman": [
+        "<f8",
+        [],
+        "859cf393db327f017f07e314f4acf001ab4331d445939db33a3dabb1298a7352"
+      ],
+      "clips": [
+        "<i8",
+        [],
+        "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+      ],
+      "coef": [
+        "<f8",
+        [
+          25
+        ],
+        "0491a65883a4835bf1d928993280683205b2e5c3fe712d8abd784e18985cdeb3"
+      ],
+      "cost": [
+        "<f8",
+        [
+          2407
+        ],
+        "86ea090c257c1b06638d814660f15bf6741319847c0bd8d00a81a3a435658cfa"
+      ],
+      "cov": [
+        "<f8",
+        [
+          38,
+          38
+        ],
+        "b9c5b850010d30daca70ce182708e196988148180f35e8f6e96e4f354de865e4"
+      ],
+      "d": [
+        "<f8",
+        [
+          2407
+        ],
+        "cc2648b1f1f43fc260ca29de7a5f00cfea424dcf408603c6f62d8ed3e7d6f0ac"
+      ],
+      "fallbacks": [
+        "<i8",
+        [],
+        "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+      ],
+      "foc": [
+        "<f8",
+        [],
+        "05d73291a8caa6476a8e4d909ab027f4a38ec13def44f73b358fc6cb48ee182e"
+      ],
+      "free": [
+        "|b1",
+        [
+          38
+        ],
+        "3fea653723dc7414de78df193bba18a242e09ed493e6ec0da8b02bf11267cfbc"
+      ],
+      "gap": [
+        "<f8",
+        [],
+        "a605f2b895f24e077b8cd278b9eec1918a7e8b947d8ebd29f369f06d4609ad89"
+      ],
+      "hold": [
+        "<f8",
+        [
+          13
+        ],
+        "ea1d0e03f6e27caa8f15f1efb7fd53ecfd74512ae7cd5a81fd6e115449da551e"
+      ],
+      "iters": [
+        "<i8",
+        [],
+        "7c9fa136d4413fa6173637e883b6998d32e1d675f88cddff9dcbcf331820f4b8"
+      ],
+      "kkt": [
+        "<f8",
+        [],
+        "99fddb920cedbe755a42013e1d084a62dc39b8cd5742a4076390e2d6c76e4b12"
+      ],
+      "logs": [
+        "<f8",
+        [
+          2407
+        ],
+        "74f5b50d0dc15f41b7ff41eeb91423dca6b74719511700a367bd4d995ff5b1ee"
+      ],
+      "micro": [
+        "<f8",
+        [
+          10
+        ],
+        "bb1786fbb0762809bd645001c41934238cbb525e1228bf8ad8d3fd2f10ecf60e"
+      ],
+      "moments": [
+        "<f8",
+        [
+          73
+        ],
+        "f15790a29efd494a044fbe683340f8b27dca10cf6beedcf92b74f478396b0f7b"
+      ],
+      "path_gap": [
+        "<f8",
+        [],
+        "5975f06b0ea24a72ccc4c8dbd6f019e8265a6137e047d7f4bf0b87e0d0769ed9"
+      ],
+      "q": [
+        "<f8",
+        [],
+        "443a2d6101be4c08e103ccd9083320199a2f22386d96131bece8e8bb1c21fbdb"
+      ],
+      "r": [
+        "<f8",
+        [
+          73
+        ],
+        "3d74dda122dea12f267d11e3568363421da46762bfa3305109f8bf6f053a6a2a"
+      ],
+      "rank": [
+        "<i8",
+        [],
+        "427b4d443e4c7f008af332e9acfc1539b4369ddc4f1915eea321a96caab10798"
+      ],
+      "repeat": [
+        "<f8",
+        [
+          13
+        ],
+        "46b47caece4c80b231d091158b7f14f8292a47b0dfaa7927b8d66fd04e638122"
+      ],
+      "residual": [
+        "<f8",
+        [],
+        "5975f06b0ea24a72ccc4c8dbd6f019e8265a6137e047d7f4bf0b87e0d0769ed9"
+      ],
+      "se": [
+        "<f8",
+        [
+          38
+        ],
+        "ccdad450db9aac13fe47356fce6a8ddbd01cea5d7a51bd15bc518eb9d53f5a05"
+      ],
+      "seed": [
+        "<f8",
+        [
+          15407
+        ],
+        "c3de764adeb6a738811f7a1e0e00e85a6927c12e827f3005f56e089c0e46989a"
+      ],
+      "success": [
+        "|b1",
+        [],
+        "4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a"
+      ],
+      "z": [
+        "<f8",
+        [
+          13
+        ],
+        "53620b4865b50df8e5340a15bf0620ee20cedc63f59a33101d252ac32328fa31"
+      ]
+    },
+    "refinement.json": "23d25e405e383eff667bdcd14931e65d31097ea0dce1bce071ac0ea5a23291f0"
+  }
+}

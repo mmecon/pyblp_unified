@@ -1,0 +1,10 @@
+model,run,series,seconds,fixed_point_passes
+German dynamic,fast,single,527.1795813757926,4099
+German dynamic,simd,single,437.57375087495893,4099
+German dynamic,dot1,single,291.8513346668333,4099
+German dynamic,round4c,later_three,232.4079209594056,4099
+German dynamic,round4d,later_three,248.37881520856172,4099
+German dynamic,round4e,later_three,454.5446009170264,4099
+Dynamic Petrin,path4,earlier_three,110.03202945832163,1051
+Dynamic Petrin,series5a,earlier_three,108.86422320827842,1051
+Dynamic Petrin,series5b,earlier_three,111.90550979133695,1051

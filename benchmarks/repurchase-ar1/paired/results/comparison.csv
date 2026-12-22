@@ -1,0 +1,3 @@
+model,control,candidate,wall_speed_ratio,wall_savings_percent,CPU_savings_percent,CPU_user_savings_percent,change_from_old_median_seconds
+Dynamic Petrin,minute_r2control,minute_r2,1.1389719093420252,12.201522109733865,9.451445515196454,9.039696056596359,164.69482012465596
+German dynamic,minute_r2_grfit,minute_r2_grfit_pair,1.1422263467372697,12.451678000908872,4.15758451625231,4.111639426053603,370.44650779105723

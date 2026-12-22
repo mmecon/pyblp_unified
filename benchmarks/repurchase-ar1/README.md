@@ -6,6 +6,8 @@ See the [seven-point fitted AR(1) benchmark](pilot/README.md) for the numerical 
 
 The [optional native example](native/README.md) runs a separate twelve-period AR(1) panel with household exit on Apple Silicon.
 
+The [paired Bellman benchmarks](paired/README.md) include a complete dynamic Petrin fit, a synthetic test of the German household solver, and timing and numerical comparisons for both models.
+
 ## Run
 
 From this directory run `python check.py`. The [standalone calculation](check.py) reads only market primitives and simulated shares when solving each model. It uses the other entries of [the fixture](reference.json) for checks after convergence. Both versions use three products per year, four equally weighted, persistent types, discount factor 0.4, no entry or exit, and a unit mass of households initially holding nothing.

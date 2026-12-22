@@ -1,0 +1,181 @@
+// Derivatives of the repurchase ledger conditional on the inclusive-value path.
+// This TU shares the value function and interpolation rules with the reference.
+#include "../../panel13.cpp"
+#include "basis.hpp"
+namespace gr {
+constexpr int NPAR=13;
+struct Der {
+ const Data *a;
+ double *B,*Zb,*Zy,*p2;
+ const double *taste,*alphas;
+};
+// At a fixed acquisition value, return the mass distribution over the holding
+// grid and its derivative with respect to that value.
+struct Deposit {
+ int start;
+ double w[8],dw[8];
+ void init(double v,double base,double h){
+   double q=(v-base)/h;
+   start=(int)floor(q)-3;
+   if(start<0||start+7>=L)throw 93;
+   constexpr double c[8]={-1./5040,1./720,-1./240,1./144,-1./144,1./240,-1./720,1./5040};
+   double d[9],dd[9],s=1.,ds=0.;
+   d[0]=1.;dd[0]=0.;
+   double x=q-start;
+   for(int j=0;j<8;++j){d[j+1]=d[j]*(x-j);dd[j+1]=dd[j]*(x-j)+d[j];}
+   for(int j=7;j>=0;--j){
+     w[j]=d[j]*s*c[j];dw[j]=(d[j]*ds+dd[j]*s)*c[j]/h;
+     ds=ds*(x-j)+s;s*=x-j;
+   }
+ }
+};
+struct Capture {
+ double q[L+1]={},p[L+1]={},prob0,buy,second,old_slope;
+ double w[L]={};
+};
+// Each output year supplies its own terminal payoff. Differentiate backwards
+// through the decision to keep or replace and the purchase distribution.
+static void backwards(const Der &job,int i){
+ const Data &a=*job.a;const int N=a.N;
+ const double *x=a.path+i*T,*m=a.micro+i*T*8,*pr=a.C+i*N,*H=a.H+i*N;
+ double grid[S],P[S*S],O[T*S],wait[T];
+ const double beta=.9,k=a.z[10],f=1.-k,b=beta*f;
+ auto par=a.rows+i*6;
+ const double c=par[0],r=par[1],sd=par[2],low=par[3],step=par[4];
+ for(int j=0;j<S;j++){grid[j]=low+j*step;transition(P+j*S,c+r*grid[j],sd,low,step,a.nodes,a.wt);}
+ for(int j=0;j<T;j++)transition(O+j*S,c+r*x[j],sd,low,step,a.nodes,a.wt);
+ Type type;
+ if(N>2600)throw 90;
+ double ac[2600],der0[JMAX];
+ int lo=0,hi=0;
+ for(int j=0;j<N;j++){
+   ac[j]=a.d[j]+a.draws[i*N+j]; if(ac[j]<ac[lo])lo=j;if(ac[j]>ac[hi])hi=j;
+ }
+ double pad=6*max(.25,(ac[hi]-ac[lo]+82.)/(L-1));
+ type.radius[0]=max(0.,pad-ac[lo]);type.radius[1]=max(0.,pad+ac[hi]);
+ type.init(S,T,grid,P,O,beta,b,1.05,wait);
+ const int J0=a.ix[1];
+ double mu=0.,avg=0.;
+ for(int j=0;j<J0;j++){mu+=type.at(ac[j],0,der0[j]);avg+=ac[j];}
+ mu/=J0;avg/=J0;
+ Ledger book;book.init(m[4],mu,k,ac[lo],ac[hi],avg,type);
+ double initSlope;type.at(book.first,0,initSlope);
+ double pp=sm(m[4]),pre=0.,dpre=0.;
+ for(int yr=0;yr<18;yr++){dpre=f*((1-pp)*dpre+(1-pre)*pp*(1-pp));pre=f*(pre+(1-pre)*pp);}
+ vector<Capture> h(T);
+ vector<Deposit> dep(N);
+ double dq[L]={};
+ int first=L,last=0;
+ for(int t=0;t<T;t++){
+   auto &v=h[t];int l=a.ix[t],u=a.ix[t+1];
+   v.buy=m[8*t];v.second=m[8*t+1];v.prob0=sm(m[8*t+4]);
+   double value=type.at(book.first,t,v.old_slope);
+   v.p[L]=sm(m[8*t+4]-(t?value:mu));v.q[L]=pre;
+   pre*=f*(1-v.p[L]);
+   v.old_slope=t?v.old_slope/initSlope:1.;
+   for(int j=l;j<u;j++){
+     auto &d=dep[j]; d.init(ac[j],book.base,book.step);
+     first=min(first,d.start);last=max(last,d.start+8);
+     for(int b=0;b<8;b++)v.w[d.start+b]+=pr[j]*d.w[b];
+   }
+   for(int j=first;j<last;j++){
+     double g,val=type.at(book.base+j*book.step,t,g);
+     v.p[j]=sm(m[8*t+4]-val);
+     v.q[j]=dq[j];
+     dq[j]=f*(dq[j]*(1.-v.p[j])+v.buy*v.w[j]);
+   }
+ }
+ // The holding grid endpoints depend on the extrema of current utility. The
+ // changes in the interpolation weights and node locations both enter below.
+ double shift[T][L]={};
+ for(int t=0;t<T;t++)for(int j=first;j<last;j++){
+   double g;type.at(book.base+j*book.step,t,g);shift[t][j]=g;
+ }
+ auto &ix=a.ix;
+ vector<double> slopes(N*10);
+ for(int t=0;t<T;t++)for(int j=ix[t];j<ix[t+1];j++)
+   basis::row(job.taste,a.n,N,i,t,j,slopes.data()+j*10);
+ for(int t=0;t<T;t++){
+  for(int second=0;second<2;second++){
+   double adj[L+1]={},ds0=0.,ds1=0.,dmu=0.;
+   double *result=(second?job.p2:job.B)+(t*a.n+i)*N;
+   fill_n(result,N,0.);
+   double da[T]={};
+   for(int s=t;s>=0;--s){
+     auto &v=h[s]; const bool end=s==t;
+     double aw=0.;
+     for(int j=first;j<last;j++)aw+=adj[j]*v.w[j];
+     const double coeff=end?1.:f*aw;
+     double gy=0.;
+     double outside=1.;
+     for(int j=first;j<=last;j++){
+       int z=j==last?L:j;
+       double p=v.p[z],mass=v.q[z];
+       double dp=mass*p*(1.-p)*((end&&second)?2*p:coeff-f*adj[z]);
+       outside-=mass;
+       gy+=dp;
+       if(z==L)dmu-=dp*v.old_slope;
+       else{ds0-=dp*shift[s][z];ds1-=dp*shift[s][z]*z;}
+     }
+     double p=v.prob0;
+     gy+=outside*p*(1.-p)*((end&&second)?2*p:coeff);
+     if(!second&&end)gy-=v.buy;
+     double effect=0.;
+     for(int j=ix[s];j<ix[s+1];j++){
+       double sum=gy,dist=0.;
+       if(!end){
+         auto &u=dep[j];double w=0.,dw=0.;
+         for(int l=0;l<8;++l){
+           double g=adj[u.start+l];
+           w+=g*u.w[l];dw+=g*u.dw[l];
+         }
+         sum+=f*v.buy*(w-aw);
+         dist=f*v.buy*pr[j]*dw;
+         ds0-=dist;ds1-=dist*(ac[j]-book.base)/book.step;
+       }
+       result[j]=sum*H[j]+dist;effect-=sum*pr[j]*a.price[j];
+     }
+     da[s]=effect;
+     for(int j=first;j<=last;j++){
+       int z=j==last?L:j;
+       adj[z]=(end&&second)?v.p[z]*v.p[z]-p*p:coeff*(v.p[z]-p)+f*adj[z]*(1.-v.p[z]);
+     }
+   }
+   for(int j=0;j<J0;j++){
+      result[j]+=dpre*adj[L]*H[j]+dmu*der0[j]/J0;
+      da[0]-=dpre*adj[L]*pr[j]*a.price[j];
+   }
+   if(book.step>.25){result[lo]+=ds0-ds1/(L-1);result[hi]+=ds1/(L-1);}
+   else{result[lo]+=ds0*.5;result[hi]+=ds0*.5;}
+   auto R=job.Zb+((i*T+t)*2+second)*NPAR;
+   fill_n(R,NPAR,0.);
+   for(int s=0;s<T;s++)for(int q=0;q<3;q++)R[q+6]+=da[s]*job.alphas[(i*T+s)*3+q];
+   for(int j=0;j<N;j++){
+     auto y=slopes.data()+j*10;
+     for(int q=0;q<6;q++)R[q]+=result[j]*y[q];
+     for(int q=6;q<10;q++)R[q+3]+=result[j]*y[q];
+   }
+  }
+  auto R=job.Zy+(i*T+t)*NPAR;
+  fill_n(R,NPAR,0.);double da=0.;
+  for(int j=ix[t];j<ix[t+1];j++){
+    auto y=slopes.data()+j*10;
+    for(int q=0;q<6;q++)R[q]+=H[j]*y[q];
+    for(int q=6;q<10;q++)R[q+3]+=H[j]*y[q];
+    da-=pr[j]*a.price[j];
+  }
+  for(int q=0;q<3;q++)R[q+6]=da*job.alphas[(i*T+t)*3+q];
+ }
+}
+struct Work {const Der &j;atomic<int> pos{0},err{0};};
+static void iterate(void *arg,size_t){
+ auto &w=*static_cast<Work*>(arg);
+ try{for(;;){int i=w.pos.fetch_add(1,memory_order_relaxed);if(i>=w.j.a->n)break;backwards(w.j,i);}}
+ catch(int e){w.err=e;}catch(...){w.err=100;}
+}
+extern "C" int gr_der(Der *j){
+ Work w{*j};
+ dispatch_apply_f(j->a->jobs,dispatch_get_global_queue(QOS_CLASS_USER_INITIATED,0),&w,iterate);
+ return w.err;
+}
+}

@@ -1,0 +1,42 @@
+{
+  "previous": {
+    "elapsed": 312.9061644170433,
+    "component_seconds": {
+      "ledger": 27.453331587836146,
+      "paths": 78.95954536646605,
+      "matrix": 12.689837837591767,
+      "lu": 25.16333916783333,
+      "pricing_and_moments": 8.82833524979651,
+      "objective": 156.6498209591955
+    },
+    "nonlinear_maps": 1051,
+    "perturbation_maps": 519,
+    "evaluations": 98,
+    "derivatives": 87,
+    "endpoint_derivatives": 18.409878665581346
+  },
+  "paired": {
+    "elapsed": 274.7268495829776,
+    "component_seconds": {
+      "ledger": 26.49863453861326,
+      "paths": 66.0674531282857,
+      "matrix": 11.881995712406933,
+      "lu": 24.706586114130914,
+      "pricing_and_moments": 9.552764961495996,
+      "objective": 132.72874571289867
+    },
+    "nonlinear_maps": 1051,
+    "perturbation_maps": 519,
+    "evaluations": 98,
+    "derivatives": 87,
+    "endpoint_derivatives": 16.348298916593194,
+    "by_stage": {
+      "seconds": 274.7268495829776,
+      "setup_and_pilot": 118.2293384578079,
+      "W1": 74.23587204143405,
+      "W2_and_save": 61.78382604196668,
+      "refinement": 20.477813041768968,
+      "both_clustered_with_refinement": 156.4975111251697
+    }
+  }
+}

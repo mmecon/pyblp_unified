@@ -1,0 +1,34 @@
+{
+  "paired": {
+    "clock": {
+      "uninterrupted_seconds": 257.0487393345684,
+      "peak_rss": 1647394816,
+      "under_five_minutes": true,
+      "pilot_and_clustered_steps": 237.36927287466824,
+      "refinement": 19.541272250004113,
+      "timer_overhead": 0.13819420989602804,
+      "dynamic_start": "static SQUAREM only",
+      "retained_step_gradients": [
+        0.01121689677227963,
+        0.0001314415919653346
+      ]
+    },
+    "all_reference_checks_passed": true
+  },
+  "previous": {
+    "clock": {
+      "uninterrupted_seconds": 287.62688545975834,
+      "peak_rss": 1647050752,
+      "under_five_minutes": true,
+      "pilot_and_clustered_steps": 262.68465750012547,
+      "refinement": 24.715084583498538,
+      "timer_overhead": 0.227143376134336,
+      "dynamic_start": "static SQUAREM only",
+      "retained_step_gradients": [
+        0.01121689677227963,
+        0.0001314415919653346
+      ]
+    },
+    "all_reference_checks_passed": true
+  }
+}
