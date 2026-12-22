@@ -50,6 +50,8 @@ Use `petrin_adjoint=True` for the Python adjoint or `petrin_parallel=True` for t
 
 ## Dynamic demand with Bayesian consumer beliefs
 
+The [repurchase benchmark](benchmarks/repurchase-ar1/README.md) includes a seven-point fitted AR(1) gradient check, Rust worker timings and an optional [Apple Silicon inner solver](benchmarks/repurchase-ar1/native/README.md) for twelve periods of repeat purchases with household exit.
+
 Supply one market per panel-period, product shares relative to market size, and stable integration nodes, weights and agent ordering within each panel. The two regimes below specify alternative laws for next period's inclusive value. Each triple gives an intercept, an AR(1) slope and an innovation standard deviation. Choose values and a prior that describe the information consumers have in your application.
 
 ```python
