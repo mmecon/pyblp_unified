@@ -1,0 +1,130 @@
+{
+  "control01": {
+    "pilot_search": {
+      "max_profile_gap_in_se": 0.0,
+      "largest": "inside",
+      "beta_reweighting_gap_in_se": 0.0,
+      "common_kkt": 0.051685757646623205,
+      "own_kkt": 0.051685757646623205,
+      "common_minus_original": 0.0,
+      "own_minus_original": 0.0,
+      "weights_equal": true
+    },
+    "W1": {
+      "max_profile_gap_in_se": 0.0,
+      "largest": "inside",
+      "beta_reweighting_gap_in_se": 0.0,
+      "common_kkt": 0.01121689677227963,
+      "own_kkt": 0.01121689677227963,
+      "common_minus_original": 0.0,
+      "own_minus_original": 0.0,
+      "weights_equal": true
+    },
+    "W2": {
+      "max_profile_gap_in_se": 0.0,
+      "largest": "inside",
+      "beta_reweighting_gap_in_se": 0.0,
+      "common_kkt": 0.0001314415919653346,
+      "own_kkt": 0.0001314415919653346,
+      "common_minus_original": 0.0,
+      "own_minus_original": 0.0,
+      "weights_equal": true
+    }
+  },
+  "guard01": {
+    "pilot_search": {
+      "max_profile_gap_in_se": 0.0,
+      "largest": "inside",
+      "beta_reweighting_gap_in_se": 0.0,
+      "common_kkt": 0.051685757646623205,
+      "own_kkt": 0.051685757646623205,
+      "common_minus_original": 0.0,
+      "own_minus_original": 0.0,
+      "weights_equal": true
+    },
+    "W1": {
+      "max_profile_gap_in_se": 0.0,
+      "largest": "inside",
+      "beta_reweighting_gap_in_se": 0.0,
+      "common_kkt": 0.01121689677227963,
+      "own_kkt": 0.01121689677227963,
+      "common_minus_original": 0.0,
+      "own_minus_original": 0.0,
+      "weights_equal": true
+    },
+    "W2": {
+      "max_profile_gap_in_se": 5.82652847248649e-05,
+      "largest": "demand_fwd",
+      "beta_reweighting_gap_in_se": 0.0,
+      "common_kkt": 0.0002824877872149341,
+      "own_kkt": 0.0002824877872149341,
+      "common_minus_original": -1.3460521586239338e-09,
+      "own_minus_original": -1.3460521586239338e-09,
+      "weights_equal": true
+    }
+  },
+  "carry02": {
+    "pilot_search": {
+      "max_profile_gap_in_se": 0.0022410821332712496,
+      "largest": "family_pv",
+      "beta_reweighting_gap_in_se": 0.0,
+      "common_kkt": 0.03919801267920554,
+      "own_kkt": 0.03919801267920554,
+      "common_minus_original": -7.700994274273398e-05,
+      "own_minus_original": -7.700994274273398e-05,
+      "weights_equal": true
+    },
+    "W1": {
+      "max_profile_gap_in_se": 0.001818286713918692,
+      "largest": "family_mi",
+      "beta_reweighting_gap_in_se": 0.00038248580212144664,
+      "common_kkt": 0.021639906200352506,
+      "own_kkt": 0.021532053379730527,
+      "common_minus_original": 2.404587996807095e-05,
+      "own_minus_original": 0.012699148301692276,
+      "weights_equal": false
+    },
+    "W2": {
+      "max_profile_gap_in_se": 0.00022175220720081792,
+      "largest": "price_mid",
+      "beta_reweighting_gap_in_se": 0.0002402245538250265,
+      "common_kkt": 0.0025507301151330383,
+      "own_kkt": 0.00012979041561941385,
+      "common_minus_original": 1.54251580397613e-07,
+      "own_minus_original": 0.0003860159898749771,
+      "weights_equal": false
+    }
+  },
+  "balanced02": {
+    "pilot_search": {
+      "max_profile_gap_in_se": 0.0022410821332712496,
+      "largest": "family_pv",
+      "beta_reweighting_gap_in_se": 0.0,
+      "common_kkt": 0.03919801267920554,
+      "own_kkt": 0.03919801267920554,
+      "common_minus_original": -7.700994274273398e-05,
+      "own_minus_original": -7.700994274273398e-05,
+      "weights_equal": true
+    },
+    "W1": {
+      "max_profile_gap_in_se": 0.007142817445793627,
+      "largest": "inside",
+      "beta_reweighting_gap_in_se": 0.00038239324284290705,
+      "common_kkt": 0.028681118163024197,
+      "own_kkt": 0.028087431309532937,
+      "common_minus_original": 0.0002757880066326379,
+      "own_minus_original": 0.012946804462330874,
+      "weights_equal": false
+    },
+    "W2": {
+      "max_profile_gap_in_se": 0.0007731053341650466,
+      "largest": "supply_log_mpg",
+      "beta_reweighting_gap_in_se": 0.0014638795479685628,
+      "common_kkt": 0.010772142323534198,
+      "own_kkt": 8.261298003580627e-05,
+      "common_minus_original": 5.4803882392207015e-06,
+      "own_minus_original": 0.023016538026382705,
+      "weights_equal": false
+    }
+  }
+}

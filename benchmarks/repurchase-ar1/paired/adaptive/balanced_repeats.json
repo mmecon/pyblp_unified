@@ -1,0 +1,16 @@
+{
+  "tags": [
+    "balanced01",
+    "balanced02",
+    "balanced03"
+  ],
+  "seconds": [
+    75.63237150013447,
+    58.383315958082676,
+    56.57078137528151
+  ],
+  "median": 58.383315958082676,
+  "matched_each_other": true,
+  "matched_original": false,
+  "under_60": 2
+}

@@ -1,0 +1,195 @@
+{
+  "seconds": 75.63237150013447,
+  "exact": false,
+  "under_60_and_exact": false,
+  "differences": {
+    "initial": [
+      "W1",
+      "W1_derivatives.json",
+      "W2",
+      "W2_derivatives.json",
+      "calls.csv",
+      "counters_and_status",
+      "derivatives.csv",
+      "pilot",
+      "pilot_search"
+    ],
+    "refined": [
+      "W1",
+      "W2",
+      "calls.csv",
+      "counters_and_status",
+      "derivatives.csv",
+      "pilot",
+      "pilot_search",
+      "refinement.json"
+    ]
+  },
+  "stages": {
+    "pilot_search": {
+      "q": 3308.7754282590595,
+      "ref_q": 3308.775505269002,
+      "q_same_weight": 3308.7754282590595,
+      "gap_same_weight": -7.700994274273398e-05,
+      "rank": 38,
+      "kkt": 0.03919801267920554,
+      "weights_identical": true,
+      "min_cost": 2.3017212666582587,
+      "clips": 0,
+      "max_gap_se": 0.0022410821332712496,
+      "largest": "family_pv",
+      "max_relative_se": 0.0013292193037375934,
+      "largest_relative_se": "demand_space",
+      "inside": [
+        -4.095998557980506,
+        3.923304731875678,
+        4.0793534564525424e-05
+      ],
+      "max_abs": {
+        "z": 0.001961063465948598,
+        "coef": 0.0053092725302121835,
+        "se": 0.011163325640257682,
+        "cov": 0.1876329399487986,
+        "micro": 0.0013343187970806802,
+        "moments": 1.0289499554628492,
+        "d": 0.012424351364280994,
+        "cost": 0.00483786637118655,
+        "G": 0.07220414446237555,
+        "W": 0.0,
+        "hold": 0.003899953092101782,
+        "repeat": 3.379613522103142e-05
+      },
+      "count_exact": [
+        0,
+        0,
+        0
+      ]
+    },
+    "W1": {
+      "q": 198.12310361383282,
+      "ref_q": 198.1101568093705,
+      "q_same_weight": 198.11043259737713,
+      "gap_same_weight": 0.0002757880066326379,
+      "rank": 38,
+      "kkt": 0.028087431309532937,
+      "weights_identical": false,
+      "min_cost": 2.23345739483997,
+      "clips": 0,
+      "max_gap_se": 0.007142817445793627,
+      "largest": "inside",
+      "max_relative_se": 0.004801505373104551,
+      "largest_relative_se": "demand_pgnp",
+      "inside": [
+        -3.13327632093928,
+        1.5288240299683031,
+        0.007142817445793627
+      ],
+      "max_abs": {
+        "z": 0.012594121745713949,
+        "coef": 0.017272847685319448,
+        "se": 0.013222012591942445,
+        "cov": 0.1184206964585961,
+        "micro": 0.0003722250930220383,
+        "moments": 10.646107644278004,
+        "d": 0.04572583109494133,
+        "cost": 0.01305142687223082,
+        "G": 0.6532526332830457,
+        "W": 0.013354014996593833,
+        "hold": 0.005670374146870216,
+        "repeat": 0.0003526077968929453
+      },
+      "count_exact": [
+        0,
+        0,
+        0
+      ]
+    },
+    "W2": {
+      "q": 206.45283175390165,
+      "ref_q": 206.42981521587527,
+      "q_same_weight": 206.4298206962635,
+      "gap_same_weight": 5.4803882392207015e-06,
+      "rank": 38,
+      "kkt": 8.261298003580627e-05,
+      "weights_identical": false,
+      "min_cost": 2.370617132192537,
+      "clips": 0,
+      "max_gap_se": 0.0017258478315094184,
+      "largest": "supply_log_hpwt",
+      "max_relative_se": 0.0006303230652328309,
+      "largest_relative_se": "demand_space",
+      "inside": [
+        -0.7276613501175113,
+        1.7532301233043592,
+        0.00032779546820216576
+      ],
+      "max_abs": {
+        "z": 0.0005748051941243393,
+        "coef": 0.0020648124500439735,
+        "se": 0.002482130996674492,
+        "cov": 0.019554784924377344,
+        "micro": 2.3838454163982448e-05,
+        "moments": 0.8104013635020237,
+        "d": 0.004636436312991599,
+        "cost": 0.0013819962241505834,
+        "G": 0.07204381190581444,
+        "W": 0.05315375196403238,
+        "hold": 0.0018337974563920056,
+        "repeat": 1.4129501298643099e-05
+      },
+      "count_exact": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "budgets": {
+    "pilot_search": {
+      "calls": 26,
+      "derivatives": 24,
+      "passes": 325,
+      "seconds": 28.7568780425936
+    },
+    "W1": {
+      "calls": 13,
+      "derivatives": 11,
+      "passes": 166,
+      "seconds": 25.52909403666854
+    },
+    "W2": {
+      "calls": 11,
+      "derivatives": 9,
+      "passes": 93,
+      "seconds": 14.981358459219337
+    },
+    "W2_refinement": {
+      "calls": 7,
+      "derivatives": 7,
+      "passes": 18,
+      "seconds": 5.185314541682601
+    }
+  },
+  "stats": {
+    "starts": "continuation of fresh fit",
+    "parent": "balanced01",
+    "original_seconds": 69.86379554215819,
+    "refinement_seconds": 5.683307374827564,
+    "seconds": 75.54710291698575,
+    "evals": 57,
+    "cycles": 602,
+    "derivative_maps": 339,
+    "failed_trials": 0,
+    "status": [
+      true,
+      true
+    ],
+    "optimizer_message": "Optimization terminated successfully.",
+    "gradient": 8.261298003580627e-05,
+    "inside": -0.7276613501175113,
+    "inside_se": 1.7532301233043592,
+    "objective": 206.45283175390165,
+    "exact_W2_weight": true
+  },
+  "reference": "../results/petrin_reference.json"
+}

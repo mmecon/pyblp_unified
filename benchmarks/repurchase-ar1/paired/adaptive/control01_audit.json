@@ -1,0 +1,176 @@
+{
+  "seconds": 98.00648779142648,
+  "exact": true,
+  "under_60_and_exact": false,
+  "differences": {
+    "initial": [],
+    "refined": []
+  },
+  "stages": {
+    "pilot_search": {
+      "q": 3308.775505269002,
+      "ref_q": 3308.775505269002,
+      "q_same_weight": 3308.775505269002,
+      "gap_same_weight": 0.0,
+      "rank": 38,
+      "kkt": 0.051685757646623205,
+      "weights_identical": true,
+      "min_cost": 2.30170522366725,
+      "clips": 0,
+      "max_gap_se": 0.0,
+      "largest": "inside",
+      "max_relative_se": 0.0,
+      "largest_relative_se": "inside",
+      "inside": [
+        -4.096158514128335,
+        3.9211151849655215,
+        0.0
+      ],
+      "max_abs": {
+        "z": 0.0,
+        "coef": 0.0,
+        "se": 0.0,
+        "cov": 0.0,
+        "micro": 0.0,
+        "moments": 0.0,
+        "d": 0.0,
+        "cost": 0.0,
+        "G": 0.0,
+        "W": 0.0,
+        "hold": 0.0,
+        "repeat": 0.0
+      },
+      "count_exact": [
+        38,
+        38,
+        10
+      ]
+    },
+    "W1": {
+      "q": 198.1101568093705,
+      "ref_q": 198.1101568093705,
+      "q_same_weight": 198.1101568093705,
+      "gap_same_weight": 0.0,
+      "rank": 38,
+      "kkt": 0.01121689677227963,
+      "weights_identical": true,
+      "min_cost": 2.2331438669871493,
+      "clips": 0,
+      "max_gap_se": 0.0,
+      "largest": "inside",
+      "max_relative_se": 0.0,
+      "largest_relative_se": "inside",
+      "inside": [
+        -3.1442431142671587,
+        1.5353595988004776,
+        0.0
+      ],
+      "max_abs": {
+        "z": 0.0,
+        "coef": 0.0,
+        "se": 0.0,
+        "cov": 0.0,
+        "micro": 0.0,
+        "moments": 0.0,
+        "d": 0.0,
+        "cost": 0.0,
+        "G": 0.0,
+        "W": 0.0,
+        "hold": 0.0,
+        "repeat": 0.0
+      },
+      "count_exact": [
+        38,
+        38,
+        10
+      ]
+    },
+    "W2": {
+      "q": 206.42981521587527,
+      "ref_q": 206.42981521587527,
+      "q_same_weight": 206.42981521587527,
+      "gap_same_weight": 0.0,
+      "rank": 38,
+      "kkt": 0.0001314415919653346,
+      "weights_identical": true,
+      "min_cost": 2.3706444455756603,
+      "clips": 0,
+      "max_gap_se": 0.0,
+      "largest": "inside",
+      "max_relative_se": 0.0,
+      "largest_relative_se": "inside",
+      "inside": [
+        -0.7282361553116357,
+        1.7535483247432568,
+        0.0
+      ],
+      "max_abs": {
+        "z": 0.0,
+        "coef": 0.0,
+        "se": 0.0,
+        "cov": 0.0,
+        "micro": 0.0,
+        "moments": 0.0,
+        "d": 0.0,
+        "cost": 0.0,
+        "G": 0.0,
+        "W": 0.0,
+        "hold": 0.0,
+        "repeat": 0.0
+      },
+      "count_exact": [
+        38,
+        38,
+        10
+      ]
+    }
+  },
+  "budgets": {
+    "pilot_search": {
+      "calls": 41,
+      "derivatives": 35,
+      "passes": 489,
+      "seconds": 42.72829341515899
+    },
+    "W1": {
+      "calls": 22,
+      "derivatives": 21,
+      "passes": 308,
+      "seconds": 26.851038832217455
+    },
+    "W2": {
+      "calls": 26,
+      "derivatives": 22,
+      "passes": 222,
+      "seconds": 20.576807962730527
+    },
+    "W2_refinement": {
+      "calls": 9,
+      "derivatives": 9,
+      "passes": 32,
+      "seconds": 6.757289292290807
+    }
+  },
+  "stats": {
+    "starts": "continuation of fresh fit",
+    "parent": "control01",
+    "original_seconds": 90.72286999970675,
+    "refinement_seconds": 7.227336667478085,
+    "seconds": 97.95020666718483,
+    "evals": 98,
+    "cycles": 1051,
+    "derivative_maps": 519,
+    "failed_trials": 0,
+    "status": [
+      true,
+      true
+    ],
+    "optimizer_message": "Optimization terminated successfully.",
+    "gradient": 0.0001314415919653346,
+    "inside": -0.7282361553116357,
+    "inside_se": 1.7535483247432568,
+    "objective": 206.42981521587527,
+    "exact_W2_weight": true
+  },
+  "reference": "../results/petrin_reference.json"
+}

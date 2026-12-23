@@ -1,0 +1,16 @@
+{
+  "tags": [
+    "carry01",
+    "carry02",
+    "carry03"
+  ],
+  "seconds": [
+    61.67635808419436,
+    57.47460774984211,
+    61.09662029147148
+  ],
+  "median": 61.09662029147148,
+  "matched_each_other": true,
+  "matched_original": false,
+  "under_60": 1
+}
